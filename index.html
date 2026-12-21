@@ -39,16 +39,16 @@ footer .hub:hover{color:var(--ink);text-decoration-color:currentColor}
 <main class="wrap"><ul id="list"></ul></main>
 <footer class="wrap">© 2026 제작: 김연경(earthssaem@gmail.com) | <a class="hub" href="https://earthssaem-lab.vercel.app/" target="_blank" rel="noopener">연경쌤의 지구과학 실험실 둘러보기 →</a></footer>
 <script>
-// folder는 실제 폴더 이름과 똑같이 씁니다.
+// folder는 실제 폴더 이름(영문 주소), name은 화면에 보이는 학교 이름입니다.
 const SCHOOLS = [
-  { folder: "율정중", title: "바이브코딩 활용 수업 설계 연수 자료", note: "2026학년도 AI 서·논술형 평가 실천학교 연수" },
+  { folder: "yuljeong", name: "율정중", title: "바이브코딩 활용 수업 설계 연수 자료", note: "2026학년도 AI 서·논술형 평가 실천학교 연수" },
   // ▼ 새 학교는 여기에 추가하세요.
 ];
 const make = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
 for (const s of SCHOOLS) {
   const li = document.createElement("li"), a = document.createElement("a");
   a.href = encodeURIComponent(s.folder) + "/";
-  a.append(make("h2", s.folder), make("b", s.title), make("p", s.note));
+  a.append(make("h2", s.name), make("b", s.title), make("p", s.note));
   li.append(a);
   document.getElementById("list").append(li);
 }
