@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>율정중 연수 자료</title>
+<meta name="claude:search" content="바이브코딩을 활용한 수업 설계 연수의 자료 모음 페이지입니다. 연수에서 소개한 수업용 웹앱 주소, 복사 버튼이 달린 프롬프트, 규칙 파일과 허브 코드 예시, 에듀집 등록 순서를 1부부터 4부까지 나눠 정리했습니다. 흰 바탕에 카드와 청록 포인트, 연노랑 프롬프트 상자로 꾸민 연수 자료집, 따라 하기 안내서입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#F5F5F2,#121514);--band:light-dark(#FFFFFF,#181C1B);--paper:light-dark(#FFFFFF,#1A1E1D);--card:light-dark(#FAFAF8,#202524);
+--line:light-dark(#E4E3DD,#323836);--ink:light-dark(#232927,#E7EAE8);--muted:light-dark(#646B68,#A7AEAB);
+--teal:light-dark(#2A7B70,#6CCDB8);--deep:light-dark(#1F5F57,#8ADBC8);--soft:light-dark(#F1F1ED,#262B2A);
+--sun:light-dark(#FFF9E8,#2A271D);--sunline:light-dark(#EFE3BE,#443D28);--sunink:light-dark(#8A6A10,#E9CB7A);
+--shadow:0 1px 2px rgba(30,35,33,.05),0 6px 20px rgba(30,35,33,.06)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+a{color:var(--teal);font-weight:700;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent)}
+h1,h2{font-weight:700;line-height:1.2;margin:0;letter-spacing:-.02em}
+h3{font-size:18px;margin:0 0 12px;line-height:1.4;letter-spacing:-.01em}
+p{margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:max(4vw,16px)}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+
+/* 머리 */
+header{background:var(--band);border-bottom:1px solid var(--line);padding-block:clamp(32px,5vw,72px)}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.k{display:inline-block;font-weight:700;color:var(--deep);background:var(--soft);border-radius:99px;padding:4px 14px;font-size:14px;margin-bottom:16px}
+:root[data-theme=dark] .k{color:var(--teal)}
+.home{cursor:pointer;color:inherit;text-decoration:none;font-weight:inherit}
+.home:focus-visible{outline:3px solid var(--teal);outline-offset:4px;border-radius:6px}
+h1{font-size:clamp(32px,5vw,50px);color:var(--ink)}
+h1 em{font-style:normal;color:var(--teal)}
+.lead{margin-top:16px;font-size:17px;color:var(--muted);max-width:34em}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:8px 20px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);text-decoration:none;font-weight:700}
+.btn.main{background:var(--teal);border-color:var(--teal);color:#fff}
+:root[data-theme=dark] .btn.main{color:#0E1F1C}
+.btn:hover{border-color:var(--teal)}
+.btn:focus-visible,.copy:focus-visible,nav a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+
+/* 창 모양 그림 */
+.win{background:var(--paper);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.bar{display:flex;align-items:center;gap:8px;padding:12px 18px;background:var(--card);border-bottom:1px solid var(--line);font-weight:700;font-size:14px;color:var(--muted)}
+.bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.bar i:first-child{background:#F2B8A2}.bar i:nth-child(2){background:#F3D98B}.bar i:nth-child(3){background:#A9D5B5}
+.bar span{margin-left:6px}
+.flow{display:grid;gap:10px;padding:20px}
+.fs{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border-radius:14px;padding:12px 16px}
+.fs b{display:block;font-size:17px}
+.fs span{color:var(--muted);font-size:14.5px}
+.num{display:inline-grid;place-items:center;min-width:32px;height:32px;padding:0 8px;border-radius:99px;background:var(--soft);color:var(--deep);font-weight:700;font-size:14px}
+:root[data-theme=dark] .num{color:var(--teal)}
+.down{justify-self:center;width:2px;height:8px;background:var(--line);margin:-4px 0}
+.flow .note{font-size:14px;color:var(--muted);padding:4px 4px 0}
+
+/* 목차 */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:6px;padding-block:10px}
+nav a{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:4px 14px;border-radius:99px;color:var(--muted);text-decoration:none;font-size:15px}
+nav a:hover{color:var(--ink);background:var(--soft)}
+nav a.on{background:var(--teal);color:#fff}
+:root[data-theme=dark] nav a.on{color:#0E1F1C}
+
+main{padding-block:32px 72px;display:grid;gap:32px}
+
+/* 파트 */
+section.part{scroll-margin-top:72px;background:var(--paper);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+.ph{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:clamp(22px,3vw,32px) clamp(18px,3vw,36px) 18px;border-bottom:1px solid var(--line)}
+.ph .tag{background:var(--teal);color:#fff;font-weight:700;border-radius:99px;padding:2px 14px;font-size:14px}
+:root[data-theme=dark] .ph .tag{color:#0E1F1C}
+.ph h2{font-size:clamp(23px,3vw,30px)}
+.ph p{flex-basis:100%;color:var(--muted);font-size:16px}
+.pb{padding:clamp(20px,3vw,36px);display:grid;gap:34px}
+.blk>h3{display:flex;align-items:center;gap:10px}
+.blk>h3::before{content:"";width:6px;height:18px;border-radius:3px;background:var(--teal)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card b{display:block;margin-bottom:4px}
+.card p{color:var(--muted);font-size:15.5px}
+.card a{font-size:15px}
+.chip{display:inline-block;font-size:13px;font-weight:700;color:var(--muted);background:var(--soft);border-radius:99px;padding:1px 10px}
+:root[data-theme=dark] .chip{color:var(--teal)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:30px;height:30px;border-radius:99px;background:var(--teal);color:#fff;font-weight:700;font-size:14px}
+:root[data-theme=dark] .steps li::before{color:#0E1F1C}
+.steps li span{color:var(--muted);display:block;font-size:15.5px}
+.tip{background:var(--soft);border-left:3px solid var(--teal);border-radius:4px 12px 12px 4px;padding:14px 18px;color:var(--ink);font-size:15.5px}
+.tip b{color:var(--deep)}
+:root[data-theme=dark] .tip b{color:var(--teal)}
+ul.plain{margin:0;padding-left:20px;display:grid;gap:4px}
+
+/* 프롬프트, 코드 */
+div.stack{display:grid;gap:16px}
+.pr{background:var(--sun);border:1px solid var(--sunline);border-radius:16px;padding:16px 20px 18px}
+.pr .top,.code .top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.pr .top b{flex:1;font-size:16px}
+.pn{color:var(--sunink);font-weight:700;font-size:14px;white-space:nowrap}
+.pr pre{margin:0;white-space:pre-wrap;font:500 16px/1.75 "Noto Sans KR",sans-serif;color:var(--ink)}
+.pr .how{margin-top:12px;padding-top:10px;border-top:1px dashed var(--sunline);font-size:14.5px;color:var(--muted)}
+.copy{flex:none;min-height:38px;padding:4px 14px;border-radius:10px;border:1.5px solid var(--teal);background:var(--paper);color:var(--teal);font:700 14px "Noto Sans KR",sans-serif;cursor:pointer}
+.copy:hover{background:var(--soft)}
+.copy.done{background:var(--teal);color:#fff}
+.code{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px 18px}
+.code .top b{flex:1;font-size:15.5px}
+.code pre{margin:0;font:14.5px/1.7 "JetBrains Mono","Noto Sans KR",monospace;white-space:pre;color:var(--ink)}
+.code.wrap-text pre{white-space:pre-wrap;font-family:"Noto Sans KR",sans-serif;font-size:15.5px}
+
+/* 표 */
+table{border-collapse:separate;border-spacing:0;width:100%;background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:15.5px}
+th,td{text-align:left;vertical-align:top;padding:11px 16px;border-bottom:1px solid var(--line)}
+th{background:var(--card);font-weight:700;color:var(--muted);font-size:14.5px}
+tr:last-child td{border-bottom:0}
+td code,p code,li code{font-family:"JetBrains Mono",monospace;font-size:.9em;background:var(--soft);color:var(--ink);padding:1px 6px;border-radius:6px}
+td code{white-space:nowrap}
+
+footer{padding-block:8px 48px;color:var(--muted);font-size:14.5px}
+footer a{color:inherit;font-weight:500;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}
+
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack tr:last-child{border-bottom:0}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7em;font-weight:700;color:var(--muted);white-space:normal}.stack td:empty{display:none}.code pre{white-space:pre-wrap}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header>
+  <div class="wrap hero">
+    <div>
+      <p class="k">2026학년도 AI 서·논술형 평가 실천학교(율정중) 연수</p>
+      <h1><a class="home" href="#top" id="home" title="처음으로">바이브코딩 활용<br>수업 설계 연수 자료</a></h1>
+      <p class="lead">연수에서 보여 드린 웹앱 주소, 그대로 복사해 쓰는 프롬프트, 규칙 파일과 허브 코드 예시, 에듀집 등록 순서를 한곳에 모았습니다. 연수가 끝난 뒤에도 이 페이지를 보면서 하나씩 따라 해 보세요.</p>
+      <div class="btns">
+        <a class="btn main" href="#start">연수 후 따라 하기</a>
+        <a class="btn" href="https://earthssaem-lab.vercel.app/">허브 사이트</a>
+        <a class="btn" href="https://earthssaem-vibecoding-guide.vercel.app/">바이브코딩 제작 가이드</a>
+      </div>
+    </div>
+    <div class="win" aria-label="웹앱 제작 및 배포 과정">
+      <div class="bar"><i></i><i></i><i></i><span>웹앱 제작 및 배포 과정</span></div>
+      <div class="flow">
+        <div class="fs"><span class="num">1</span><div><b>기획</b><span>생성형 AI와 대화하며 수업 아이디어 구체화</span></div></div>
+        <i class="down"></i>
+        <div class="fs"><span class="num">2</span><div><b>코드 작성</b><span>Claude Code 또는 Codex와 대화하며 만들고 고치기</span></div></div>
+        <i class="down"></i>
+        <div class="fs"><span class="num">3</span><div><b>코드 저장</b><span>GitHub 저장소에 코드와 변경 이력 보관</span></div></div>
+        <i class="down"></i>
+        <div class="fs"><span class="num">4</span><div><b>배포</b><span>Vercel, Netlify, GitHub Pages로 웹 주소 만들기</span></div></div>
+        <p class="note">GitHub와 Vercel을 한 번 연결해 두면 저장소에 올릴 때마다 사이트에 자동으로 반영됩니다.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav aria-label="목차"><div class="wrap scroll" id="toc">
+  <a href="#start">따라 하기 순서</a>
+  <a href="#part1">1부 웹앱 만들기</a>
+  <a href="#part2">2부 일관성 있는 웹앱</a>
+  <a href="#part3">3부 수업 자료 허브</a>
+  <a href="#part4">4부 에듀집 등록</a>
+  <a href="#prompts">프롬프트 모아 보기</a>
+</div></nav>
+
+<main class="wrap">
+
+<!-- 따라 하기 -->
+<section class="part" id="start">
+  <div class="ph"><span class="tag">시작</span><h2>연수 후 따라 하기 순서</h2><p>처음부터 다 하실 필요는 없습니다. 수업에서 느낀 고민 하나를 골라 1번부터 시작해 보세요.</p></div>
+  <div class="pb">
+    <ol class="steps">
+      <li><div><b>수업 고민 하나 고르기</b><span>교과서 그림으로 설명하기 어려운 현상, 그래프 그리다 시간이 다 가는 활동, 참여가 적은 복습처럼 내 수업에서 불편했던 장면 하나를 정합니다.</span></div></li>
+      <li><div><b>“먼저 질문해 줘”로 대화 시작하기</b><span><a href="#p1">프롬프트 1</a>을 복사해 ○○ 부분만 바꿔 붙여 넣습니다. AI가 묻는 말에 답하고, 기획 요약을 확인한 뒤 코드를 요청합니다.</span></div></li>
+      <li><div><b>수정, 검토 후 배포하기</b><span>한 번에 한두 가지씩 고치고, 교과 내용을 직접 검토한 다음 배포를 요청합니다. <a href="#part1">1부</a></span></div></li>
+      <li><div><b>규칙 파일 만들기</b><span>웹앱이 두세 개 생기면 공통 규칙을 규칙 파일로 적어 둡니다. 자주 하는 작업은 스킬로 만듭니다. <a href="#part2">2부</a></span></div></li>
+      <li><div><b>허브 만들기</b><span>웹앱을 한곳에 모으는 허브를 만들고, 각 웹앱 푸터에 허브 링크를 답니다. <a href="#part3">3부</a></span></div></li>
+      <li><div><b>필요하면 에듀집 등록하기</b><span>학생 개인정보를 처리하는 웹앱이라면 처리 현황을 조사하고 등록 자료를 준비합니다. <a href="#part4">4부</a></span></div></li>
+    </ol>
+    <div class="blk">
+      <h3>준비할 계정</h3>
+      <div class="grid3">
+        <div class="card"><b>코드 작성 도구</b><p>Claude Code 또는 Codex 중 하나. 오늘은 Claude Code 기준으로 보여 드렸고, Codex도 같은 방식으로 쓸 수 있습니다.</p><a href="https://claude.com/product/claude-code">Claude Code</a> · <a href="https://openai.com/codex/">Codex</a></div>
+        <div class="card"><b>GitHub</b><p>만든 코드를 저장하고 변경 이력을 관리합니다. 코드 작성 도구와 연동해 둡니다.</p><a href="https://github.com/">github.com</a></div>
+        <div class="card"><b>Vercel</b><p>GitHub 저장소를 연결하면 웹 주소가 생깁니다. Netlify나 GitHub Pages도 같은 역할입니다.</p><a href="https://vercel.com/">vercel.com</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 1부 -->
+<section class="part" id="part1">
+  <div class="ph"><span class="tag">1부</span><h2>바이브코딩으로 수업용 웹앱 만들기</h2><p>만들고 싶은 프로그램을 우리말로 설명하고, AI와 대화하면서 만들고 고쳐 나가는 방식입니다. 코드를 몰라도 무엇을 만들지 분명하게 말하면 됩니다.</p></div>
+  <div class="pb">
+    <div class="blk">
+      <h3>연수에서 보여 드린 웹앱</h3>
+      <div class="grid3" id="apps"></div>
+      <p class="tip" style="margin-top:14px">지구 열수지 탐구실을 비롯한 다른 웹앱은 <a href="https://earthssaem-lab.vercel.app/">허브 사이트</a>에서 모두 열어 볼 수 있습니다. 서로 다른 웹앱에서 공통점을 찾아보세요. 2부에서 그 공통점이 어떻게 만들어졌는지 이야기합니다.</p>
+    </div>
+
+    <div class="blk">
+      <h3>코드보다 대화가 먼저</h3>
+      <ol class="steps">
+        <li><div><b>대화 요청</b><span>만들고 싶은 것을 한두 문장으로 말하고 “먼저 질문해 줘”라고 덧붙입니다.</span></div></li>
+        <li><div><b>질문에 답하기</b><span>대상 학년, 학습 목표, 기능, 화면, 사용 기기를 정합니다. 잘 모르면 “네가 추천해 줘”라고 해도 됩니다.</span></div></li>
+        <li><div><b>요약 확인 후 코드 요청</b><span>AI가 정리한 기획 요약을 읽고 보충한 뒤 “이제 코드를 짜 줘”라고 합니다.</span></div></li>
+      </ol>
+    </div>
+
+    <div class="blk">
+      <h3>기획 대화에서 AI가 묻는 질문</h3>
+      <p style="color:var(--muted);margin-bottom:10px">지구 열수지 탐구실을 만들 때 AI가 실제로 물어본 질문입니다. 답을 미리 생각해 두면 대화가 빨라집니다.</p>
+      <div class="grid2">
+        <div class="card"><b>수업 상황</b><p>대상 학년은요? 수업에서 몇 분 정도 쓰나요? 핵심 개념과 성취기준은요? 개념을 배우기 전에 쓰나요, 배운 다음에 쓰나요? 학생이 직접 쓰나요, 화면으로 보여 주나요?</p></div>
+        <div class="card"><b>활동 설계</b><p>수치는 교과서 그림을 그대로 쓸까요? 학생들이 가장 헷갈려하는 부분은 어디인가요? 수치를 직접 계산하게 할까요, 눌러서 확인하게 할까요? 학생 답을 저장하거나 제출해야 하나요?</p></div>
+      </div>
+    </div>
+
+    <div class="blk stack">
+      <h3>그대로 쓰는 프롬프트</h3>
+      <div data-prompts="1"></div>
+    </div>
+
+    <div class="blk">
+      <h3>만든 뒤 꼭 확인할 것</h3>
+      <div class="grid2">
+        <div class="card"><b>1. 교과 내용의 정확성</b><p>용어와 표기가 교과서와 같은지, 방향과 수치가 맞는지 봅니다. 회전 방향이 반대로 나온 적도 있었습니다.</p></div>
+        <div class="card"><b>2. 학생의 사용 편의성</b><p>AI 초안의 긴 설명과 필요 없는 기능을 줄입니다.</p></div>
+        <div class="card"><b>3. 기기별 화면 확인</b><p>PC에서 만든 화면이 학생 디벗에서도 잘 보이는지 확인합니다. 글자와 버튼은 크게.</p></div>
+        <div class="card"><b>4. 수업 시간에 맞는 활동 구성</b><p>문항과 단계 수를 조절해 활동 시간을 맞춥니다.</p></div>
+      </div>
+      <p class="tip" style="margin-top:14px"><b>AI는 그럴듯하게 틀릴 수 있습니다.</b> 교과 내용과 용어는 교사가 직접 확인해 주세요.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2부 -->
+<section class="part" id="part2">
+  <div class="ph"><span class="tag">2부</span><h2>일관성 있는 웹앱 제작하기</h2><p>학생들이 새 웹앱을 열 때마다 사용 방법을 다시 익히지 않도록, 공통 제작 규칙을 정하고 반복하는 작업은 스킬로 저장해 둡니다.</p></div>
+  <div class="pb">
+    <div class="blk">
+      <h3>반복해서 설명하지 않기 위한 두 가지 방법</h3>
+      <div class="scroll"><table class="stack">
+        <thead><tr><th>구분</th><th>규칙 파일</th><th>스킬</th></tr></thead>
+        <tbody>
+          <tr><td>핵심 내용</td><td>프로젝트에서 계속 지켜야 할 기준</td><td>필요할 때 반복해서 쓰는 작업 순서</td></tr>
+          <tr><td>사용 시점</td><td>해당 프로젝트에서 작업할 때 (자동으로 읽힘)</td><td>특정 작업을 수행할 때</td></tr>
+          <tr><td>예시</td><td>태블릿 화면 확인, 기존 기능 유지, 불필요한 개인정보 저장 금지</td><td>제작자 정보 넣기, 허브 등록하기, 에듀집 등록 자료 만들기</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="blk">
+      <h3>AI 도구별 유사 기능</h3>
+      <div class="grid2">
+        <div class="scroll"><table>
+          <thead><tr><th>도구</th><th>규칙 파일과 비슷한 기능</th><th>스킬과 비슷한 기능</th></tr></thead>
+          <tbody>
+            <tr><td>Claude Code</td><td><code>CLAUDE.md</code></td><td>스킬</td></tr>
+            <tr><td>ChatGPT</td><td>프로젝트 지침</td><td>스킬</td></tr>
+            <tr><td>Codex, Cursor</td><td><code>AGENTS.md</code></td><td>스킬</td></tr>
+            <tr><td>Gemini CLI</td><td><code>GEMINI.md</code></td><td>스킬</td></tr>
+            <tr><td>Gemini 앱</td><td>없음</td><td>스킬</td></tr>
+          </tbody>
+        </table></div>
+        <div class="scroll"><table>
+          <thead><tr><th>구분</th><th>Claude Code</th><th>Codex</th></tr></thead>
+          <tbody>
+            <tr><td>규칙 파일</td><td><code>CLAUDE.md</code></td><td><code>AGENTS.md</code></td></tr>
+            <tr><td>스킬 정의 파일</td><td><code>SKILL.md</code></td><td><code>SKILL.md</code></td></tr>
+            <tr><td>스킬 저장 위치</td><td><code>.claude/skills/</code></td><td><code>.agents/skills/</code></td></tr>
+            <tr><td>스킬 호출 방법</td><td><code>/스킬명</code></td><td><code>$스킬명</code></td></tr>
+            <tr><td>스킬 제작</td><td>자연어 요청</td><td>자연어 요청 또는 <code>$skill-creator</code></td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <p class="tip" style="margin-top:14px">스킬 저장 위치는 프로젝트별 기준이고, 호출 방법은 터미널(CLI) 기준입니다. 두 도구 모두 자연어로 요청해도 관련 스킬을 활용합니다. 작동 방식은 도구마다 조금씩 다르니 쓰시는 도구의 안내를 한 번 확인해 주세요.</p>
+    </div>
+
+    <div class="blk stack">
+      <h3>규칙 파일 예시</h3>
+      <div data-codes="2"></div>
+      <p class="tip"><b>앱에 실제로 있는 기능만 적어 주세요.</b> 없는 기능을 적어 두면 AI가 그걸 지키려고 엉뚱한 것을 만들 수 있습니다. 위의 Git 작업 규칙(묻지 않고 main까지 머지, 푸시)은 혼자 관리하는 저장소라서 넣은 것입니다. 여럿이 함께 쓰는 저장소이거나 처음 시작하신다면 결과를 확인한 뒤 직접 반영하는 편이 안전합니다.</p>
+    </div>
+
+    <div class="blk">
+      <h3>작업 브랜치에서 main, 그리고 사이트까지</h3>
+      <ol class="steps">
+        <li><div><b>작업 시작</b><span>main(실제 사이트에 반영되는 원본)을 복사해 작업 브랜치를 만듭니다.</span></div></li>
+        <li><div><b>수정, 커밋</b><span>고친 내용을 작업 브랜치에 저장합니다.</span></div></li>
+        <li><div><b>푸시</b><span>작업 브랜치를 GitHub에 올립니다.</span></div></li>
+        <li><div><b>머지</b><span>작업 브랜치 내용을 main에 합칩니다.</span></div></li>
+        <li><div><b>배포</b><span>Vercel이 main을 사이트에 반영합니다. 머지 전까지는 사이트가 그대로입니다.</span></div></li>
+      </ol>
+    </div>
+
+    <div class="blk stack">
+      <h3>그대로 쓰는 프롬프트</h3>
+      <div data-prompts="2"></div>
+    </div>
+
+    <div class="blk">
+      <h3>실제 사용 중인 스킬</h3>
+      <div class="scroll"><table class="stack">
+        <thead><tr><th>스킬</th><th>하는 일</th><th>요청 예시</th></tr></thead>
+        <tbody>
+          <tr><td><code>earthssaem-merge-rules</code></td><td>새 저장소에 CLAUDE.md 규칙 넣기</td><td>“CLAUDE.md 만들어 줘”</td></tr>
+          <tr><td><code>earthssaem-footer</code></td><td>제작자 푸터와 허브 링크를 한 세트로 넣기</td><td>“푸터 넣어 줘”</td></tr>
+          <tr><td><code>earthssaem-title-home</code></td><td>제목을 누르면 처음 화면으로 가게 하기</td><td>“제목 누르면 홈으로”</td></tr>
+          <tr><td><code>hub-register</code></td><td>허브에 앱 카드 등록, 갱신</td><td>“/hub-register”</td></tr>
+          <tr><td><code>eduzip-register</code></td><td>에듀집 등록 자료 만들기</td><td>“에듀집 자료 만들어 줘”</td></tr>
+        </tbody>
+      </table></div>
+      <p class="tip" style="margin-top:14px">스킬을 처음부터 직접 쓸 필요는 없습니다. AI와 대화하며 원하는 결과를 만들고, 마음에 들면 <a href="#p8">프롬프트 8</a>로 스킬을 만들어 달라고 한 다음, 다른 웹앱에 적용해 보면서 다듬습니다.</p>
+    </div>
+
+    <div class="blk">
+      <h3>스킬 적용 사례</h3>
+      <div class="grid2">
+        <div class="card"><b>예시 1. 모든 앱에 같은 푸터 넣기</b><p>링크는 처음에 파란 굵은 글씨였는데 너무 튀어서 주변 글자색에 옅은 밑줄로 바꿨습니다. 새 탭에서 열리게 해서 수업 중에 눌러도 하던 활동이 사라지지 않게 했고, 앱마다 섞여 있던 구분 기호는 “|”로 통일했습니다. 이 이유까지 스킬에 적어 두니 다른 앱에서 AI가 임의로 바꾸지 않습니다.</p></div>
+        <div class="card"><b>예시 2. 제목을 누르면 처음 화면으로</b><p>새로고침을 하면 학생 답이 다 사라지기 때문에 화면만 처음으로 이동하게 했습니다. Tab으로 이동해 Enter로도 누를 수 있고, 제목 모양은 바뀌지 않습니다. Enter가 “다음 단계” 단축키로 먼저 처리돼 제목이 안 눌리던 문제와 해결 방법도 스킬에 적어 두었습니다.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3부 -->
+<section class="part" id="part3">
+  <div class="ph"><span class="tag">3부</span><h2>나만의 수업 자료 허브 만들기</h2><p>앱마다 주소가 달라 학생들에게 매번 새로 안내하던 문제를, 웹앱을 한곳에 모으는 허브 사이트로 해결했습니다.</p></div>
+  <div class="pb">
+    <div class="blk">
+      <h3>허브 사이트 구조</h3>
+      <div class="grid2">
+        <div class="stack" style="gap:12px">
+          <div class="card"><b>웹앱별 접속 주소</b><p>웹앱마다 각각의 접속 주소가 있고, 허브는 그 웹앱들의 정보를 모아 보여 주는 공간입니다.</p></div>
+          <div class="card"><b>웹앱 목록을 한곳에서 관리</b><p>웹앱 목록(APPS 배열)의 한 칸이 화면의 카드 하나입니다. 새 웹앱이 완성되면 목록에 한 칸만 추가하면 되고, 사이트 전체를 다시 만들 필요가 없습니다.</p></div>
+          <div class="card"><b>앱과 허브의 양방향 연결</b><p>앱 푸터에는 “실험실 둘러보기 →” 링크가, 허브에는 앱 카드가 있어서 어느 앱으로 들어와도 다른 앱까지 둘러볼 수 있습니다.</p></div>
+        </div>
+        <div data-codes="3"></div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <h3>앱 카드에 들어가는 정보</h3>
+      <div class="scroll"><table class="stack">
+        <thead><tr><th>항목</th><th>허브에서 하는 역할</th><th>관리 규칙</th></tr></thead>
+        <tbody>
+          <tr><td><code>title</code> 이름</td><td>카드에 보이는 웹앱 이름</td><td>앱 제목에서 이모지와 부제를 뺀 이름</td></tr>
+          <tr><td><code>type</code> 유형</td><td>웹앱을 종류별로 나누는 기준</td><td>개념 탐구, 데이터 분석, 게임·복습 중 하나</td></tr>
+          <tr><td><code>description</code> 소개</td><td>학생에게 보이는 한 문장 소개</td><td>“~합니다.”로 끝내기</td></tr>
+          <tr><td><code>subjects</code> 과목</td><td>과목별로 찾아보는 필터에 쓰임</td><td>허브에 이미 있는 과목명 철자 그대로. 지구과학Ⅱ와 지구과학2처럼 다르면 필터가 둘로 갈라짐</td></tr>
+          <tr><td><code>url</code> 주소</td><td>카드를 누르면 열리는 주소</td><td>실제 배포 주소만, 추측한 주소는 쓰지 않음</td></tr>
+          <tr><td><code>icon</code> 아이콘</td><td>카드에 함께 보이는 그림</td><td>허브의 기존 아이콘 체계를 따름</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="blk">
+      <h3>허브에 새 앱 등록하는 순서</h3>
+      <ol class="steps">
+        <li><div><b>앱 완성</b><span>배포 주소까지 직접 확인합니다.</span></div></li>
+        <li><div><b>허브 등록 요청</b><span>AI가 앱과 허브의 최신 코드를 읽습니다.</span></div></li>
+        <li><div><b>초안 검토</b><span>AI가 만든 이름, 유형, 소개, 과목, 주소를 확인하고 고칠 점은 먼저 고칩니다.</span></div></li>
+        <li><div><b>“승인” 입력</b><span>승인해야만 허브에 반영되게 스킬에 직접 정해 둔 규칙입니다. AI 도구의 기본 동작이 아닙니다.</span></div></li>
+        <li><div><b>배포 결과 확인</b><span>자동 배포 후 실제 사이트에서 확인합니다.</span></div></li>
+      </ol>
+      <div class="grid3" style="margin-top:14px">
+        <div class="card"><b>승인 전에는 읽기만</b><p>초안을 보여 줄 때까지 허브도 앱 저장소도 고치지 않습니다.</p></div>
+        <div class="card"><b>모르는 주소는 만들지 않음</b><p>AI가 그럴듯한 주소를 지어낼 수 있어서, 확인되지 않은 주소는 “확인 필요”로 표시하게 했습니다.</p></div>
+        <div class="card"><b>필요한 부분만 수정</b><p>승인 후에도 다른 카드와 허브 디자인은 그대로 두고 새 카드 한 칸만 추가합니다.</p></div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <h3>허브 사이트를 만들 때 자주 쓰는 용어</h3>
+      <div class="scroll"><table class="stack">
+        <thead><tr><th>용어</th><th>뜻</th><th>프롬프트 예</th></tr></thead>
+        <tbody id="terms"></tbody>
+      </table></div>
+      <p class="tip" style="margin-top:14px">용어가 떠오르지 않으면 원하는 배치를 손으로 그려 사진을 보여 주며 “이 그림처럼 배치해 줘”라고 해도 됩니다. 다른 사이트 화면을 그대로 따라 만들게 하면 저작권 문제가 생길 수 있으니 주의해 주세요.</p>
+    </div>
+
+    <div class="blk stack">
+      <h3>그대로 쓰는 프롬프트</h3>
+      <div data-prompts="3"></div>
+    </div>
+
+    <div class="blk">
+      <h3>배포 설정</h3>
+      <ol class="steps">
+        <li><div><b>GitHub 저장소 만들기</b><span>허브 코드를 올릴 저장소를 만듭니다.</span></div></li>
+        <li><div><b>Vercel이나 GitHub Pages에 저장소 연결</b><span>연결하기 전에는 직접 배포해야 합니다.</span></div></li>
+        <li><div><b>자동 반영</b><span>저장소에 올릴 때마다 사이트에 자동으로 반영됩니다.</span></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 4부 -->
+<section class="part" id="part4">
+  <div class="ph"><span class="tag">4부</span><h2>에듀집에 웹앱 등록하기</h2><p>학교에서 정식으로 쓰려면 필수기준 충족 여부를 확인해야 할 수 있습니다. 개인정보 처리 현황 확인부터 체크리스트 작성과 등록까지의 순서입니다.</p></div>
+  <div class="pb">
+    <div class="blk">
+      <h3>학습지원 소프트웨어 필수기준 적용 대상</h3>
+      <div class="grid2">
+        <div class="card"><b>적용 대상</b><p>학교 교육과정 운영을 위해 사용하며, 다음 중 하나 이상에 해당하는 학습지원 소프트웨어<br>① 학생의 개인정보를 수집, 이용, 제공하는 등 처리하는 경우<br>② 교과 성취기준과 관련된 학습 콘텐츠를 포함하고, 콘텐츠 제공 기관이 학교 교육과정 운영 지원을 목적으로 개발, 보급한 경우</p></div>
+        <div class="card"><b>절차</b><p><b style="display:inline">에듀집 등록</b>: 공급자(개발자)가 필수기준 충족 여부와 증빙자료를 올려 공개합니다.<br><b style="display:inline">학교운영위원회 심의</b>: 학교가 심의한 뒤 학교장이 선정합니다.</p></div>
+      </div>
+      <p class="tip" style="margin-top:14px">교사가 직접 만든 소프트웨어도 학생 개인정보를 처리하면 심의 대상입니다. 다만 교사가 만든 모든 웹앱이 대상인 것은 아니고, 위 두 가지 중 하나에 해당하는지가 기준입니다.<br><span style="color:var(--muted);font-size:14px">근거: 초·중등교육법 제29조의2, 교육부 「학교의 안전하고 효과적인 학습지원 소프트웨어 선정을 위한 기준 안내」, 에듀집 학습지원 소프트웨어 교육자료 관련 자주 묻는 질문(4차) Q28</span></p>
+    </div>
+
+    <div class="blk">
+      <h3>등록 순서</h3>
+      <ol class="steps">
+        <li><div><b>개인정보 처리 실태 조사</b><span>저장, 전송 여부를 코드와 실행으로 확인합니다.</span></div></li>
+        <li><div><b>추가 정보 확인</b><span>배포 주소, 운영자 정보, 시행일</span></div></li>
+        <li><div><b>개인정보 처리방침 작성</b><span>원본을 작성한 뒤 PDF로 만듭니다.</span></div></li>
+        <li><div><b>체크리스트와 등록 본문 작성</b><span>양식 순서대로 복사해 붙일 문구를 준비합니다.</span></div></li>
+        <li><div><b>에듀집 등록</b><span>제목과 본문을 붙여 넣고 파일을 첨부합니다.</span></div></li>
+      </ol>
+      <p class="tip" style="margin-top:14px"><b>AI가 쓴 문서는 실제 앱과 맞는지 직접 확인한 뒤에 제출합니다.</b> 만든 파일은 꼭 내려받아 보관해 주세요.</p>
+    </div>
+
+    <div class="blk stack">
+      <h3>그대로 쓰는 프롬프트</h3>
+      <div data-prompts="4"></div>
+      <div class="grid3">
+        <div class="card"><b>사실과 추측 구분</b><p>확인한 사실과 확인하지 못한 사항을 나누어 정리했는지 확인합니다.</p></div>
+        <div class="card"><b>문서 간 일치</b><p>처리방침 조항 번호와 체크리스트 증빙 내용이 서로 일치하는지 확인합니다.</p></div>
+        <div class="card"><b>실제 처리 현황과 일치</b><p>기기에 저장되는 앱인데 “저장하지 않음”처럼 쓴 문장이 없는지 확인합니다.</p></div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <h3>개인정보 처리 현황은 세 가지로 나누어 확인</h3>
+      <div class="grid3">
+        <div class="card"><b>운영자가 수집하는 정보</b><p>운영자의 서버나 데이터베이스로 모으는 정보</p></div>
+        <div class="card"><b>이용자 기기에 저장되는 정보</b><p>학생의 브라우저(localStorage 등)에 남는 정보</p></div>
+        <div class="card"><b>외부 서버로 전송되는 정보</b><p>호스팅, 외부 글꼴, 분석 도구처럼 앱 밖으로 나가는 정보</p></div>
+      </div>
+      <p class="tip" style="margin-top:14px">로그인 기능이 없다고 개인정보가 처리되지 않는 것은 아닙니다. README에는 “저장 없음”이라고 적혀 있는데 실제로는 브라우저에 닉네임이 남는 경우도 있습니다.</p>
+    </div>
+
+    <div class="blk">
+      <h3>저장, 전송 여부를 조사하는 방법</h3>
+      <div class="grid2">
+        <div class="card"><b>코드 검색</b><p>저장 기능(localStorage, 쿠키), 전송 기능(fetch), 외부 서비스(분석, 광고, DB)를 쓰는지 찾습니다.</p></div>
+        <div class="card"><b>입력값 따라가기</b><p>닉네임이나 답안이 어디에 저장되고, 주소나 파일 이름, 보고서에 들어가는지 봅니다.</p></div>
+        <div class="card"><b>배포 환경 확인</b><p>실제로 올라가는 파일에 처음 보는 외부 주소가 없는지, 호스팅과 외부 서비스가 정보를 처리하는지 봅니다.</p></div>
+        <div class="card"><b>실행 시험</b><p>가상 닉네임으로 직접 실행해서 네트워크 요청과 브라우저 저장 내용을 기록합니다.</p></div>
+      </div>
+      <p class="tip" style="margin-top:14px">기준은 README나 주석이 아니라 실제 코드와 실행 결과입니다. 호스팅 접속 기록처럼 저장소로 확인할 수 없는 것은 “확인하지 못함”으로 둡니다.</p>
+    </div>
+
+    <div class="blk">
+      <h3>개인정보 처리방침 구성 예시 (지층 탐사대)</h3>
+      <div class="scroll"><table class="stack">
+        <thead><tr><th>조항</th><th>내용</th></tr></thead>
+        <tbody>
+          <tr><td>제1조</td><td>운영자가 수집하는 개인정보</td></tr>
+          <tr><td>제2조, 제3조</td><td>이용자 기기에 저장되는 정보와 보관 기간, 결과 보고서</td></tr>
+          <tr><td>제4조, 제5조</td><td>제3자 제공, 처리 위탁과 국외 이전 (호스팅, 외부 글꼴)</td></tr>
+          <tr><td>제6조, 제7조</td><td>삭제 방법과 이용자의 권리, 만 14세 미만 아동 보호</td></tr>
+          <tr><td>제8조, 제9조</td><td>안전성 확보 조치, 쿠키 등 자동 수집 장치</td></tr>
+          <tr><td>제10조~제12조</td><td>보호책임자와 문의처, 권익침해 구제 방법, 시행일</td></tr>
+        </tbody>
+      </table></div>
+      <p style="color:var(--muted);font-size:15px;margin-top:8px">앱이 기기에 저장하는 방식에 따라 조항과 내용이 달라집니다.</p>
+    </div>
+
+    <div class="blk">
+      <h3>필수기준 체크리스트 (공급자용)</h3>
+      <div class="scroll"><table class="stack">
+        <thead><tr><th>기준</th><th>세부 항목</th><th>증빙 예시 (지층 탐사대 처리방침 조항)</th></tr></thead>
+        <tbody>
+          <tr><td>1. 최소처리</td><td>1-1~1-3 최소 수집, 목적, 항목, 기간</td><td>제1~3조: 운영자 수집 없음</td></tr>
+          <tr><td>2. 안전조치</td><td>2-1 안전성 확보 조치</td><td>제8조: 서버와 DB에 저장하지 않음, 쿠키 없음</td></tr>
+          <tr><td>3. 권리 보장</td><td>3-1 열람, 정정, 삭제 절차</td><td>제6조: 삭제 방법, 문의처</td></tr>
+          <tr><td>4. 아동 보호</td><td>4-1 법정대리인 동의</td><td>제7조: 식별정보 미수집</td></tr>
+          <tr><td>5. 책임자 등</td><td>5-1~5-3 책임자, 제공, 위탁</td><td>제4, 5, 10조: 제공 없음, 위탁 고지</td></tr>
+        </tbody>
+      </table></div>
+      <p class="tip" style="margin-top:14px">항목마다 충족, 미충족, 해당 없음 중 하나를 고르고, 증빙 칸에는 “처리방침 제몇 조: 핵심 내용 한 줄” 형식으로 적어 심사하는 분이 PDF를 열지 않아도 판단할 수 있게 합니다. 개인정보를 수집하지 않는다는 이유만으로 모든 항목을 한꺼번에 충족이나 해당 없음으로 적지는 않습니다. 학교 심의에서는 충족과 해당 없음을 모두 충족으로 해석합니다(에듀집 자주 묻는 질문(4차) Q4).</p>
+    </div>
+
+    <div class="blk stack">
+      <h3>실제 작성 사례 (지층 탐사대)</h3>
+      <div class="scroll"><table class="stack">
+        <thead><tr><th>칸</th><th>적은 내용</th></tr></thead>
+        <tbody>
+          <tr><td>제품/서비스명</td><td>지층 탐사대</td></tr>
+          <tr><td>접속경로</td><td>https://fossil-explorer.vercel.app</td></tr>
+          <tr><td>주요 내용</td><td>지질시대 단원 복습 게임. 가상 지질공원 노두 6곳에서 화석을 발굴하고 퀴즈로 지층의 시대와 과거 환경을 추리. 무료, 회원가입 없이 닉네임만 입력</td></tr>
+          <tr><td>1-1 최소 수집</td><td>충족. 처리방침 제1조, 제2조: 운영자 수집 개인정보 없음. 입력은 닉네임 1개, 이용자 기기에만 저장</td></tr>
+          <tr><td>4-1 아동 보호</td><td>충족. 처리방침 제7조: 나이와 관계없이 식별정보 미수집, 시작 화면에 실명 사용 금지 안내</td></tr>
+          <tr><td>5-3 위탁</td><td>충족. 처리방침 제5조: 웹 호스팅(Vercel Inc., 미국) 위탁과 국외 이전 고지</td></tr>
+        </tbody>
+      </table></div>
+      <p style="color:var(--muted);font-size:15px">체크리스트 9개 항목 중 3개 항목을 옮겼습니다. 지층 탐사대는 닉네임이 학생 브라우저에 남는 앱이라 “저장 없음”이 아니라 “이용자 기기에만 저장”이라고 적었습니다.</p>
+      <div data-codes="4"></div>
+      <p class="tip">제목 칸에는 앱 이름만 씁니다. 본문은 짧게 쓰고 세부 내용은 처리방침 PDF에 둡니다. 개인정보 문장은 조사 결과와 정확히 일치해야 합니다.</p>
+    </div>
+
+    <div class="blk">
+      <h3>에듀집 등록을 준비하며 작성한 자료</h3>
+      <div class="grid3">
+        <div class="card"><b>개인정보 처리 실태 확인 자료</b><p>코드로 확인한 저장, 전송 실태와 판단 근거를 적은 조사 기록</p></div>
+        <div class="card"><b>개인정보 처리방침</b><p>수정 가능한 원본(마크다운)과 한글 글꼴을 넣은 제출용 PDF</p></div>
+        <div class="card"><b>등록 자료</b><p>필수기준 체크리스트 작성 문구와 에듀집 등록 본문</p></div>
+      </div>
+      <p style="color:var(--muted);font-size:15px;margin-top:8px">에듀집의 필수 제출 서류 목록과는 다릅니다. 이 과정도 스킬로 만들어 두어서 앱이 바뀌어도 같은 순서로 만들 수 있습니다.</p>
+      <p class="tip" style="margin-top:14px"><b>에듀집 등록과 학교운영위원회 심의는 별개의 절차입니다.</b> 등록만 했다고 학교에서 바로 쓸 수 있는 것은 아니고, 각 학교의 심의를 거쳐 학교장이 선정해야 합니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 프롬프트 모아 보기 -->
+<section class="part" id="prompts">
+  <div class="ph"><span class="tag">모음</span><h2>프롬프트 모아 보기</h2><p>위에 나온 프롬프트를 번호 순서대로 다시 모았습니다. 제목을 누르면 설명이 있는 자리로 이동합니다.</p></div>
+  <div class="pb"><div class="scroll"><table class="stack">
+    <thead><tr><th>번호</th><th>용도</th><th>복사</th></tr></thead>
+    <tbody id="plist"></tbody>
+  </table></div></div>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <p>© 2026 제작: 김연경(earthssaem@gmail.com) | 블로그 <a href="https://blog.naver.com/earthssaem">blog.naver.com/earthssaem</a> | <a href="https://earthssaem-lab.vercel.app/" target="_blank" rel="noopener">연경쌤의 지구과학 실험실 둘러보기 →</a></p>
+</footer>
+
+<script>
+{
+const APPS = [
+  ["화석 탐구실", "개념 탐구", "화석이 만들어지는 과정을 애니메이션으로 보고, 조건을 바꿔 가며 결과를 비교합니다.", "https://fossil-lab.vercel.app/"],
+  ["푄 현상 탐구실", "개념 탐구", "공기 덩어리 뭉게를 끌어 올리며 기온과 이슬점이 어떻게 바뀌는지 그래프로 확인합니다.", "https://foehn-effect.vercel.app/"],
+  ["조석 데이터 탐구실", "데이터 분석", "2학년 지구시스템과학. 조위 그래프에서 조차와 주기를 구하고, 지역 비교와 태풍 사례로 해수면 변화의 요인을 정리합니다.", "https://tide-data.vercel.app/"],
+  ["기후변화 시나리오 탐구실", "데이터 분석", "1학년 통합과학2. 17개 시도의 미래 기후를 온실가스 배출 시나리오별로 비교합니다. SSI 의사결정 활동으로 이어집니다.", "https://climate-scenario-lab.vercel.app/"],
+  ["지층 탐사대", "게임·복습", "지질공원 노두 6곳에서 화석을 발굴하고 퀴즈를 푸는 도트 RPG. 지질시대 단원 복습에 씁니다.", "https://fossil-explorer.vercel.app/"],
+  ["ARKHE", "게임·복습", "빅뱅부터 판 구조론까지 방마다 미션을 푸는 3D 방탈출 게임. 통합과학 여러 단원 복습에 씁니다.", "https://integratedscience1-escape.vercel.app/"]
+];
+
+// [부, 제목, 프롬프트, 쓰는 법]
+const PROMPTS = [
+  [1, "첫 대화 시작하기", "○학년 ○○ 수업에서 학생들이 ○○ 개념을 어려워해. 수업용 웹앱을 만들고 싶은데, 바로 코드를 짜지 말고 먼저 나와 충분히 대화하면서 무엇을 만들지 구체화한 다음에 코드를 짜 줘. 먼저 나한테 질문해 줘.", "○○ 부분만 내 수업에 맞게 바꿔서 첫 메시지로 보냅니다."],
+  [1, "기획 요약 확인하기", "지금까지 정한 내용을 기획 요약으로 정리해 줘. 대상 학년, 수업 시간, 활동 단계, 화면 구성, 학생 답 저장 여부를 나눠서 보여 줘. 내가 확인하고 보충한 다음에 코드를 짜 줘.", "요약을 읽고 빠진 것을 채운 뒤 “좋아. 이제 만들어 줘.”라고 보냅니다."],
+  [1, "써 보며 고치기", "(화면 캡처 첨부) 빨간 박스 부분이 ○○처럼 보여서 학생들이 헷갈릴 것 같아. ○○로 바꿔 줘. 다른 부분은 그대로 유지해.", "고칠 곳을 캡처해 빨간 박스로 표시하면 정확해집니다. 한 번에 한두 가지씩, 어디가 왜 불편한지 학생 입장에서 말합니다."],
+  [1, "교과 내용 검토받기", "교과서의 ○○ 그림과 수치가 맞는지, 용어와 표기가 교과서와 같은지, 오개념이 생길 만한 부분이 있는지 ○○ 교사 입장에서 검토해 줘.", "AI가 찾은 문제도 맞는지 교사가 다시 확인합니다."],
+  [1, "학생에게 배포하기", "학생들이 링크로 들어올 수 있게 GitHub에 저장하고 배포해 줘.", "처음 한 번은 GitHub와 Vercel 계정을 연결해야 합니다. 한 번 배포한 뒤에는 수정해도 같은 주소에 자동으로 반영됩니다."],
+  [2, "나만의 웹앱 제작 규칙 만들기", "내가 앞으로 여러 개의 수업용 웹앱을 제작하려고 해. 웹앱마다 디자인과 사용 방법에 일관성이 있도록 공통 제작 규칙을 만들고 싶어. 화면 구성, 글꼴, 색상, 버튼, 학생의 사용 편의성, 개인정보 보호, 기기별 호환성 등을 고려해 줘. 먼저 나에게 필요한 사항을 질문하고, 답변을 바탕으로 앞으로 재사용할 수 있는 규칙 파일을 작성해 줘.", "처음 시작할 때 씁니다."],
+  [2, "기존 웹앱에서 공통 규칙 뽑기", "현재 웹앱의 디자인과 기능을 분석해 줘. 다른 웹앱을 제작할 때도 동일하게 적용할 수 있도록 공통 디자인 요소와 사용 방법을 정리해 줘. 이 웹앱에만 필요한 기능과 여러 웹앱에서 공통으로 사용할 수 있는 요소를 구분해 줘. 분석 결과를 앞으로 활용할 수 있는 규칙 파일로 만들어 줘.", "이미 마음에 드는 웹앱이 있을 때, 그 웹앱 폴더에서 씁니다."],
+  [2, "반복 작업을 스킬로 만들기", "방금 구현한 기능이 마음에 들어. 다른 웹앱에도 동일한 방식으로 적용할 수 있도록 작업 과정과 규칙을 정리해 줘. 이렇게 구현한 이유와 주의사항도 포함하고, 앞으로 반복해서 활용할 수 있는 스킬로 만들어 줘.", "스킬에 작업 순서(어떤 파일을 어떤 순서로 고치는지), 구현한 이유, 겪었던 문제와 해결 방법 세 가지가 들어갔는지 확인합니다. Codex에서는 $skill-creator로도 만들 수 있습니다."],
+  [3, "나만의 수업 자료 허브 만들기", "내가 직접 제작한 수업용 웹앱을 한곳에서 관리하고 학생들에게 공유할 수 있는 웹사이트를 만들어 줘.\n- 웹앱을 카드 형태로 배치해 줘.\n- 각 카드에는 제목, 교과, 학년, 유형, 소개 문구, 접속 링크를 포함해 줘.\n- 교과와 학년별 필터 및 검색 기능을 넣어 줘.\n- PC, 태블릿, 스마트폰에서 모두 사용할 수 있도록 해 줘.\n- 앞으로 웹앱을 계속 추가할 예정이므로 웹앱 목록을 한곳에서 관리할 수 있게 해 줘.\n- 새 웹앱을 추가할 때 기존 디자인이나 기능을 수정하지 않아도 되는 구조로 만들어 줘.\n- 단일 HTML 파일로 제작하고, 제작 전에 세부 디자인과 분류 기준을 나에게 질문해 줘.", "가장 중요한 것은 마지막 세 줄입니다. 목록을 한곳에서 관리하고, 추가할 때 디자인을 고치지 않는 구조, 그리고 먼저 질문받기."],
+  [3, "허브에 새 웹앱 추가하기", "현재 허브 사이트의 구조와 기존 웹앱 등록 방식을 분석해 줘. 새로운 웹앱의 제목, 소개, 유형, 교과, 접속 주소 등을 기존 형식에 맞게 정리하고 먼저 표로 보여 줘. 확인되지 않은 정보는 임의로 만들지 말고 질문해 줘. 내가 승인하기 전에는 기존 코드를 수정하지 말고, 승인 후에도 기존 카드와 디자인은 유지하면서 필요한 부분만 변경해 줘.", "3부의 실수 방지 규칙을 그대로 프롬프트로 옮긴 것입니다."],
+  [3, "웹앱 푸터를 내 허브와 연결하기", "이 웹앱 맨 아래 푸터에 제작자 정보와 내 허브 사이트로 가는 링크를 넣어 줘. 허브 주소는 https://○○.vercel.app 이야. 링크는 새 탭에서 열리게 하고, 다른 부분은 그대로 유지해.", "허브가 생기면 웹앱마다 이렇게 연결합니다. 마음에 들게 되면 프롬프트 8로 스킬을 만들어 두세요."],
+  [4, "에듀집 등록 자료 준비하기", "이 웹앱을 에듀집에 등록하기 위한 자료를 준비하려고 해. 먼저 실제 코드와 실행 환경을 바탕으로 개인정보의 수집, 저장, 전송 여부 및 외부 서비스 사용 현황을 조사해 줘. 확인한 사실과 확인하지 못한 사항을 구분해서 정리하고, 추가로 필요한 정보는 나에게 질문해 줘. 조사 결과를 바탕으로 개인정보 처리방침과 필수기준 체크리스트, 에듀집 등록 본문의 초안을 작성해 줘. 확인되지 않은 내용을 임의로 작성하지 마.", "마지막 문장 “확인되지 않은 내용을 임의로 작성하지 마”는 꼭 넣습니다. 초안이 나오면 아래 세 가지를 확인합니다."]
+];
+
+// [부, 제목, 내용, 글 형식]
+const CODES = [
+  [2, "실제 사용 중인 CLAUDE.md (생명 가능 지대 탐구실, 일부)", "# CLAUDE.md\n생명 가능 지대 탐구실: 단일 index.html 웹앱.\nmain 브랜치가 Vercel로 배포됩니다.\n\n## Git 작업 규칙\n변경을 마치면 묻지 않고 main까지 머지하고 푸시\n\n## 확인 (머지 전)\n- 태블릿, 전자칠판, 폰 크기에서 콘솔 오류 없음\n\n## 지켜야 할 것\n- 개인정보 입력, localStorage, 서버 전송 금지\n- 제목 → 처음 화면, 푸터와 허브 링크 유지"],
+  [2, "수업용 웹앱 공통 규칙 초안 (내 웹앱에 맞게 고쳐 쓰기)", "# 수업용 웹앱 공통 규칙\n\n## 디자인\n- 기존 웹앱의 글꼴, 색상, 버튼 스타일 등을 참고한다.\n\n## 화면 구성\n- 태블릿, 전자칠판, PC에서 내용을 확인할 수 있도록 구성한다.\n\n## 사용성\n- 제목을 누르면 처음 화면으로 이동하되 입력 내용은 유지한다.\n\n## 수정 범위\n- 요청하지 않은 기능과 디자인은 임의로 변경하지 않는다.\n\n## 개인정보\n- 불필요한 개인정보 입력 및 저장 기능을 추가하지 않는다.\n\n## 검증\n- 수정 후 기존 기능이 정상적으로 작동하는지 확인한다.\n\n## 배포\n- 변경 사항을 확인한 후 정해진 절차에 따라 배포한다."],
+  [3, "허브의 APPS 배열 (카드 하나 = 목록 한 칸)", "const APPS = [\n  // … 이미 등록된 앱들 …\n  {\n    title: '앱 이름',\n    type: 'concept',\n    description: '소개 한 문장',\n    subjects: [{ name: '지구과학', year: '2022' }],\n    url: 'https://배포-주소.vercel.app/',\n    icon: '아이콘 이름',\n  },\n  // ▼ 새 앱은 여기에 추가하세요.\n];"],
+  [4, "지층 탐사대 에듀집 등록 본문", "■ 접속 경로\nhttps://fossil-explorer.vercel.app\n\n■ 주요 내용 및 기능·특장점\n2022 개정 교육과정 고등학교 통합과학2·지구과학 지질시대 단원 복습용 도트 RPG 탐사 게임입니다.\n노두 6곳에서 화석을 발굴하고 지층의 시대와 과거 환경을 추리합니다(약 30분).\n\n■ 이용 및 개인정보\n무료이며, 설치, 회원가입, 로그인 없이 이용합니다.\n입력 정보는 닉네임 하나이며, 닉네임과 탐사 기록은 이용자 브라우저에만 저장되고\n운영자에게 전송되지 않습니다.", true]
+];
+
+const TERMS = [
+  ["헤더", "맨 위 사이트 이름과 소개 영역", "헤더에 사이트 이름과 한 줄 소개를 넣어 줘"],
+  ["카드", "웹앱 하나를 담은 네모 상자", "웹앱마다 카드 하나로 보여 줘"],
+  ["그리드", "카드를 바둑판처럼 나란히 배치", "카드를 PC에서는 한 줄에 4개씩 그리드로 배치해 줘"],
+  ["필터 버튼", "누르면 해당 유형만 보이는 버튼", "개념 탐구, 데이터 분석, 게임·복습 필터 버튼을 넣어 줘"],
+  ["검색창", "글자를 입력해 찾는 칸", "제목, 설명, 과목으로 검색되게 해 줘"],
+  ["배지, 태그", "카드에 붙는 작은 이름표", "카드 오른쪽 위에 유형 배지, 아래에 과목 태그를 달아 줘"],
+  ["반응형", "화면 크기에 따라 배치가 바뀜", "태블릿과 휴대폰에서도 잘리지 않게 반응형으로 만들어 줘"],
+  ["호버 효과", "마우스를 올렸을 때의 변화", "카드에 마우스를 올리면 살짝 떠오르게 해 줘"]
+];
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+
+document.getElementById("apps").innerHTML = APPS.map(([n, t, d, u]) =>
+  `<div class="card"><b>${esc(n)}</b><p><span class="chip">${esc(t)}</span></p><p style="margin:6px 0 8px">${esc(d)}</p><a href="${esc(u)}">${esc(u.replace("https://", "").replace(/\/$/, ""))}</a></div>`).join("");
+
+document.querySelectorAll("[data-prompts]").forEach(box => {
+  const part = +box.dataset.prompts;
+  box.className = "stack";
+  box.innerHTML = PROMPTS.map((p, i) => p[0] !== part ? "" :
+    `<div class="pr" id="p${i + 1}"><div class="top"><span class="pn">프롬프트 ${i + 1}</span><b>${esc(p[1])}</b><button class="copy" type="button" data-p="${i}">복사</button></div><pre>${esc(p[2])}</pre>${p[3] ? `<p class="how">${esc(p[3])}</p>` : ""}</div>`).join("");
+});
+
+document.querySelectorAll("[data-codes]").forEach(box => {
+  const part = +box.dataset.codes;
+  box.className = "stack";
+  box.innerHTML = CODES.map((c, i) => c[0] !== part ? "" :
+    `<div class="code${c[3] ? " wrap-text" : ""}"><div class="top"><b>${esc(c[1])}</b><button class="copy" type="button" data-c="${i}">복사</button></div><pre>${esc(c[2])}</pre></div>`).join("");
+});
+
+document.getElementById("terms").innerHTML = TERMS.map(([a, b, c]) =>
+  `<tr><td><b>${esc(a)}</b></td><td>${esc(b)}</td><td>“${esc(c)}”</td></tr>`).join("");
+
+document.getElementById("plist").innerHTML = PROMPTS.map((p, i) =>
+  `<tr><td>${i + 1} (${p[0]}부)</td><td><a href="#p${i + 1}">${esc(p[1])}</a></td><td><button class="copy" type="button" data-p="${i}">복사</button></td></tr>`).join("");
+
+async function copyText(t) {
+  try { await navigator.clipboard.writeText(t); return true; }
+  catch (e) {
+    const a = document.createElement("textarea");
+    a.value = t; a.style.position = "fixed"; a.style.opacity = "0";
+    document.body.append(a); a.select();
+    let ok = false; try { ok = document.execCommand("copy"); } catch (e2) {}
+    a.remove(); return ok;
+  }
+}
+document.addEventListener("click", async e => {
+  const b = e.target.closest(".copy");
+  if (!b) return;
+  const t = b.dataset.p != null ? PROMPTS[+b.dataset.p][2] : CODES[+b.dataset.c][2];
+  const ok = await copyText(t);
+  b.textContent = ok ? "복사됨" : "길게 눌러 복사";
+  b.classList.toggle("done", ok);
+  setTimeout(() => { b.textContent = "복사"; b.classList.remove("done"); }, 1600);
+});
+
+// 제목을 누르면 맨 위로 (주소의 #만 지움)
+const home = document.getElementById("home");
+home.addEventListener("click", e => {
+  e.preventDefault();
+  window.scrollTo({ top: 0 });
+  try { history.replaceState(null, "", location.pathname + location.search); } catch (e2) {}
+});
+
+// 지금 보고 있는 부분을 목차에 표시
+const links = [...document.querySelectorAll("#toc a")];
+const secs = links.map(a => document.querySelector(a.getAttribute("href")));
+const spy = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + en.target.id));
+    const on = links.find(a => a.classList.contains("on"));
+    if (on) on.scrollIntoView({ block: "nearest", inline: "nearest" });
+  });
+}, { rootMargin: "-80px 0px -70% 0px" });
+secs.forEach(s => s && spy.observe(s));
+}
+</script>
+</body>
+</html>
