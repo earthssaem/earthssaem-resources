@@ -641,7 +641,10 @@ const spy = new IntersectionObserver(entries => {
     if (!en.isIntersecting) return;
     links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + en.target.id));
     const on = links.find(a => a.classList.contains("on"));
-    if (on) on.scrollIntoView({ block: "nearest", inline: "nearest" });
+    if (on) { // 목차 줄만 가로로 움직임 (scrollIntoView는 페이지 스크롤을 중간에 멈추게 함)
+      const toc = document.getElementById("toc"), a = on.getBoundingClientRect(), t = toc.getBoundingClientRect();
+      if (a.left < t.left || a.right > t.right) toc.scrollLeft += a.left - t.left - (t.width - a.width) / 2;
+    }
   });
 }, { rootMargin: "-80px 0px -70% 0px" });
 secs.forEach(s => s && spy.observe(s));
