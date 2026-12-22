@@ -30,7 +30,8 @@ header .wrap{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:sp
 header p.k{color:var(--muted);font-size:14px;margin-bottom:2px}
 h1{font-size:clamp(21px,2.4vw,26px)}
 h1 a{color:inherit;font-weight:700;text-decoration:none}
-header p.lead{margin-top:4px;font-size:15px;color:var(--muted)}
+header p.go span{color:var(--muted)}
+@media(max-width:480px){header p.go span{flex-basis:100%}}
 header p.go{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:15px}
 
 .cols{display:grid;grid-template-columns:170px minmax(0,1fr);gap:clamp(28px,4vw,56px);padding-block:28px 64px}
@@ -95,9 +96,8 @@ footer a{color:inherit;font-weight:400}
 <div>
   <p class="k">2026학년도 AI 서·논술형 평가 실천학교(율정중) 연수</p>
   <h1><a href="#top" id="home" title="처음으로">바이브코딩을 활용한 수업 설계 연수 자료</a></h1>
-  <p class="lead">1단계부터 순서대로 진행하며, 연노랑 상자의 프롬프트는 복사하여 사용합니다.</p>
 </div>
-  <p class="go"><a href="https://earthssaem-lab.vercel.app/" target="_blank" rel="noopener">연경쌤의 지구과학 실험실</a><a href="https://earthssaem-vibecoding-guide.vercel.app/" target="_blank" rel="noopener">바이브코딩 제작 가이드</a></p>
+  <p class="go"><span>참고 사이트</span><a href="https://earthssaem-lab.vercel.app/" target="_blank" rel="noopener">연경쌤의 지구과학 실험실</a><a href="https://earthssaem-vibecoding-guide.vercel.app/" target="_blank" rel="noopener">바이브코딩 제작 가이드</a></p>
 </div></header>
 
 <div class="wrap cols">
