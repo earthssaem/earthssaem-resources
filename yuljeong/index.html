@@ -84,6 +84,7 @@ section.part{scroll-margin-top:72px;background:var(--paper);border-radius:22px;b
 .card b{display:block;margin-bottom:4px}
 .card p{color:var(--muted);font-size:15.5px}
 .card a{font-size:15px}
+a.card{display:block;text-decoration:none;color:inherit;font-weight:400;transition:border-color .15s,transform .15s}a.card b{color:var(--teal)}a.card b::after{content:" ↗";font-weight:400}a.card:hover{border-color:var(--teal);transform:translateY(-2px)}
 .chip{display:inline-block;font-size:13px;font-weight:700;color:var(--muted);background:var(--soft);border-radius:99px;padding:1px 10px}
 :root[data-theme=dark] .chip{color:var(--teal)}
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:s}
@@ -412,6 +413,31 @@ footer a{color:inherit;font-weight:500;text-decoration:underline;text-decoration
         <div class="card"><b>절차</b><p><b style="display:inline">에듀집 등록 (선택)</b>: 공급자(개발자)가 필수기준 충족 여부와 증빙자료를 올려 공개합니다. 다른 학교가 심의할 때 찾아볼 수 있습니다.<br><b style="display:inline">학교운영위원회 심의</b>: 앱을 쓰는 학교마다 필수기준 충족 여부를 심의한 뒤 학교장이 선정합니다.</p></div>
       </div>
       <p class="tip" style="margin-top:14px">교사가 직접 만든 소프트웨어도 학생 개인정보를 처리하면 심의 대상입니다. 다만 교사가 만든 모든 웹앱이 대상인 것은 아니고, 위 두 가지 중 하나에 해당하는지가 기준입니다.<br><span style="color:var(--muted);font-size:14px">근거: 초·중등교육법 제29조의2, 교육부 「학교의 안전하고 효과적인 학습지원 소프트웨어 선정을 위한 기준 안내」, 에듀집 학습지원 소프트웨어 교육자료 관련 자주 묻는 질문(4차) Q28</span></p>
+    </div>
+
+    <div class="blk">
+      <h3>내 웹앱은 학교운영위원회 심의 대상일까?</h3>
+      <p>먼저 정규 교과 수업처럼 학교 교육과정 운영에 쓰는지 확인합니다. 방과후학교(돌봄 포함)나 교사 업무용으로만 쓰면 심의 대상이 아닙니다. 교육과정 운영에 쓴다면 아래 두 질문으로 판단합니다.</p>
+      <div class="scroll"><table>
+        <thead><tr><th>학생 개인정보 처리<br><span style="font-weight:400">로그인, 이름, 닉네임, 학번, 학습 이력 등</span></th><th>성취기준 관련 학습 콘텐츠를 담고<br>교육과정 운영 지원을 목적으로 개발·보급</th><th>결과</th></tr></thead>
+        <tbody>
+          <tr><td>예</td><td>예</td><td><b>심의 필요</b> (필수기준 + 선택기준)</td></tr>
+          <tr><td>예</td><td>아니요</td><td><b>심의 필요</b> (필수기준)</td></tr>
+          <tr><td>아니요</td><td>예</td><td><b>심의 필요</b> (선택기준)</td></tr>
+          <tr><td>아니요</td><td>아니요</td><td>심의 불필요</td></tr>
+        </tbody>
+      </table></div>
+      <p style="color:var(--muted);font-size:14px;margin-top:8px">출처: 에듀집, 학습지원 소프트웨어 선정 관련 학교운영위원회 심의 대상 판단 순서도 (내용을 표로 재구성)</p>
+    </div>
+
+    <div class="blk">
+      <h3>직접 확인할 수 있는 공식 자료</h3>
+      <div class="grid3">
+        <a class="card" href="https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&amp;boardSeq=105007&amp;lev=0&amp;m=020402" target="_blank" rel="noopener"><b>교육부 보도자료</b><p>학교의 안전하고 효과적인 학습지원 소프트웨어 선정을 위한 기준 안내 (2025.12.30.). 필수기준 5가지와 첨부 가이드라인을 받을 수 있습니다.</p></a>
+        <a class="card" href="https://edzip.kr/notice/6971b8d55a62a0d14d2f9dc5" target="_blank" rel="noopener"><b>에듀집 등록 방법 공지</b><p>필수기준 체크리스트 등록 방법 안내. 사업자가 아닌 교사 등 개인 등록 방법은 첨부 안내 자료 5쪽에 있습니다.</p></a>
+        <a class="card" href="https://edzip.kr/learning-sw?keyword=&amp;keywordOption=all&amp;page=1&amp;size=10&amp;classifications=%5B%22other%22%5D" target="_blank" rel="noopener"><b>교사가 등록한 자료 목록</b><p>에듀집 필수기준 점검결과 중 ‘기타(교사 등 개인)’ 분류입니다. 다른 선생님의 체크리스트와 처리방침을 참고할 수 있습니다 (2026.12.21. 기준 573종).</p></a>
+      </div>
+      <p style="color:var(--muted);font-size:14px;margin-top:8px">교사 개인 등록 문의: 한국교육학술정보원 교수학습지원부 053-714-0357, 0308, 0341</p>
     </div>
 
     <div class="blk">
