@@ -7,12 +7,14 @@
 <meta name="claude:search" content="바이브코딩을 활용한 수업 설계 연수의 참고 자료입니다. 연수가 끝난 뒤 혼자 수업용 웹앱을 만들어 볼 수 있게 여섯 단계로 정리했고, 단계마다 복사해서 쓰는 프롬프트가 있습니다. 비교표, 규칙 파일 예시, 허브 코드, 에듀집 등록 자료는 눌러서 펼쳐 봅니다. 흰 바탕에 연노랑 프롬프트 상자만 있는 단정한 따라 하기 안내서입니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#FFFFFF,#171A19);--ink:light-dark(#2E3432,#E6E9E7);--muted:light-dark(#69706D,#A5ACA9);
 --line:light-dark(#E6E6E2,#323735);--soft:light-dark(#F6F6F3,#1F2322);
 --teal:light-dark(#2A7B70,#74CBB9);--on:light-dark(#FFFFFF,#10201D);
+--edge:light-dark(#4A5A66,#C3CDD3);--card:light-dark(#FFFFFF,#1F2322);
+--sky:light-dark(#E8F1F9,#22303B);--peach:light-dark(#FCE9DF,#3B2B24);--lemon:light-dark(#FFF3C9,#38321F);--leaf:light-dark(#E6F1EC,#21332E);--lilac:light-dark(#EEEAF8,#2D2A3B);
 --sun:light-dark(#FFF9E8,#29261D);--sunline:light-dark(#F0E6C8,#433D2A)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -25,27 +27,37 @@ h1,h2,h3{line-height:1.3;letter-spacing:-.02em}
 .wrap{max-width:1160px;margin:0 auto;padding-inline:max(4vw,18px)}
 .m{color:var(--muted)}.s{font-size:14.5px}
 
-header{background:var(--soft);padding-block:20px 18px}
-header .wrap{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 32px}
-header p.k{color:var(--muted);font-size:14px;margin-bottom:2px}
-h1{font-size:clamp(21px,2.4vw,26px)}
-h1 a{color:inherit;font-weight:700;text-decoration:none}
-header p.go span{color:var(--muted)}
-@media(max-width:480px){header p.go span{flex-basis:100%}}
-header p.go{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:15px}
+.i{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tile{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;color:var(--edge)}
+.tile .i{width:23px;height:23px}
+.sky{background:var(--sky)}.peach{background:var(--peach)}.lemon{background:var(--lemon)}.leaf{background:var(--leaf)}.lilac{background:var(--lilac)}
 
-.cols{display:grid;grid-template-columns:170px minmax(0,1fr);gap:clamp(28px,4vw,56px);padding-block:28px 64px}
+header{background:var(--sky)}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px 40px;padding-block:22px}
+header p.k{font-size:14.5px;margin-bottom:4px}
+h1{font-size:clamp(19px,5.1vw,23px);font-weight:400;letter-spacing:0}
+h1 a{color:inherit;font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;text-decoration:none}
+header .go{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:16px;font-size:14.5px}
+header .go span{margin-right:2px}
+header .go a{display:inline-flex;align-items:center;gap:7px;padding:6px 14px 6px 11px;border-radius:99px;background:var(--card);color:var(--ink);text-decoration:none}
+header .go a .i{color:var(--teal)}header .go a:hover{color:var(--teal)}
+.art{width:320px;height:auto;display:block}
+@media(min-width:821px){h1{font-size:clamp(27px,3vw,34px)}}
+@media(max-width:820px){.art{width:210px}header .wrap{gap:12px 20px}header .go span{flex-basis:100%}}
+@media(max-width:680px){header .wrap{grid-template-columns:minmax(0,1fr);padding-block:18px}.art{display:none}header .go{gap:8px;margin-top:10px;font-size:13.5px}header .go a{padding:5px 11px 5px 9px;gap:5px}}
+
+.cols{display:grid;grid-template-columns:186px minmax(0,1fr);gap:clamp(28px,4vw,56px);padding-block:28px 64px}
 nav{position:sticky;top:28px;align-self:start;font-size:15px}
 nav p{color:var(--muted);font-size:14px;margin:14px 0 2px}nav p:first-child{margin-top:0}
-nav a{display:block;padding:4px 0;color:var(--muted);font-weight:400;text-decoration:none}
-nav a:hover{color:var(--ink)}nav a.on{color:var(--teal);font-weight:700}
+nav a{display:flex;align-items:center;gap:9px;padding:6px 10px;margin-left:-10px;border-radius:9px;color:var(--muted);font-weight:400;text-decoration:none}
+nav a:hover{color:var(--ink)}nav a.on{background:var(--soft);color:var(--ink);font-weight:700}nav a.on .i{color:var(--teal)}
 
 .group{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 14px;font-size:15px;color:var(--muted);padding-bottom:8px;border-bottom:1px solid var(--line)}
 .group b{color:var(--ink);font-size:22px;letter-spacing:-.02em;line-height:1.35}
 *+.group{margin-top:56px}
-section{padding-top:22px}section+section{margin-top:22px}
-section h2{font-size:19px;display:flex;gap:10px;align-items:baseline;margin-bottom:4px}
-section h2 i{font-style:normal;color:var(--teal);flex:none}
+section{padding-top:22px}section+section{margin-top:30px}
+section h2{font-size:20px;display:flex;gap:12px;align-items:center;margin-bottom:10px}
+section h2 i{font-style:normal;color:var(--teal);flex:none;margin-right:8px}
 section>p{max-width:52em}section>p+p{margin-top:8px}
 
 .box{background:var(--sun);border:1px solid var(--sunline);border-radius:12px;padding:12px 16px;margin-top:12px;scroll-margin-top:28px}
@@ -60,9 +72,15 @@ section>p{max-width:52em}section>p+p{margin-top:8px}
 .copy{flex:none;min-height:40px;min-width:66px;padding:4px 16px;border-radius:8px;border:0;background:var(--teal);color:var(--on);font:500 14.5px "Noto Sans KR",sans-serif;cursor:pointer}
 .copy:hover{filter:brightness(1.08)}
 
-.apps{list-style:none;padding:0;margin-top:10px;border-top:1px solid var(--line)}
-.apps li{display:grid;grid-template-columns:minmax(0,11.5em) minmax(0,1fr);gap:0 20px;padding:7px 0;border-bottom:1px solid var(--line)}
-.apps span{color:var(--muted);font-size:15px}
+.apps{list-style:none;padding:0;margin-top:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.apps li{position:relative;border:1px solid var(--line);border-radius:14px;padding:14px 16px 16px;background:var(--card)}
+.apps .h{display:flex;align-items:center;gap:11px;margin-bottom:8px;line-height:1.35}
+.apps .h small{display:block;font-size:13px;font-weight:400;color:var(--muted)}
+.apps .h a{color:var(--ink);font-weight:700;text-decoration:none}
+.apps .h a::after{content:"";position:absolute;inset:0;border-radius:14px}
+.apps li:has(.h a){transition:border-color .15s,transform .15s}
+.apps li:has(.h a):hover{border-color:var(--teal);transform:translateY(-2px)}
+.apps p{font-size:14.5px;line-height:1.6;color:var(--muted)}
 
 details{border-bottom:1px solid var(--line)}
 .folds{margin-top:18px;border-top:1px solid var(--line)}
@@ -83,56 +101,74 @@ code{font:.9em "JetBrains Mono",monospace;overflow-wrap:anywhere}
 footer{border-top:1px solid var(--line);padding-block:24px 48px;color:var(--muted);font-size:14.5px}
 footer a{color:inherit;font-weight:400}
 
-@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr);gap:40px}nav{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}nav p{grid-column:1/-1}nav a{padding:8px 0;color:var(--ink)}nav a.on{color:var(--ink);font-weight:400}}
-@media(max-width:600px){.apps li{grid-template-columns:minmax(0,1fr)}.box.code pre{white-space:pre-wrap}
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr);gap:40px}nav{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}nav p{grid-column:1/-1}nav a{padding:8px 0;margin:0;color:var(--ink)}nav a.on{background:none;font-weight:400}}
+@media(max-width:1000px){.apps{grid-template-columns:repeat(2,minmax(0,1fr))}.apps li:first-child:nth-last-child(3){grid-column:1/-1}}
+@media(max-width:600px){.apps{grid-template-columns:minmax(0,1fr)}.box.code pre{white-space:pre-wrap}
 .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--muted)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.apps li:has(.h a){transition:none}.apps li:has(.h a):hover{transform:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2.5 19.5h19M10.5 8.8 8.5 10.6l2 1.8M13.5 8.8l2 1.8-2 1.8"/></symbol><symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 17.5h6M10 20.5h4M8.6 14.6A6.2 6.2 0 1 1 15.4 14.6c-.7.6-1 1.3-1 2.1v.8H9.6v-.8c0-.8-.3-1.500-1-2.100Z"/><path d="M10 10.200 12 12l2-1.800"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5.500h10.500a1.500 1.500 0 0 1 1.500 1.500v5a1.500 1.500 0 0 1-1.500 1.500H8.500L5.500 16v-2.500H4A1.500 1.500 0 0 1 2.500 12V7A1.500 1.500 0 0 1 4 5.500Z"/><path d="M19 9.500h1A1.500 1.500 0 0 1 21.500 11v5a1.500 1.500 0 0 1-1.500 1.500h-1.500V20l-3-2.500h-4M6.500 9.500h.01M9.300 9.500h.01M12.100 9.500h.01"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><rect x="5" y="4.500" width="14" height="16.500" rx="2"/><path d="M9 4.500V3h6v3H9V4.500ZM8.500 13.500l2.500 2.500 4.500-5"/></symbol><symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4.500 4.500V21H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v4.500h4.500M8.500 12h7M8.500 15h7M8.500 18h4"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.500" y="3.500" width="7" height="7" rx="1.800"/><rect x="13.500" y="3.500" width="7" height="7" rx="1.800"/><rect x="3.500" y="13.500" width="7" height="7" rx="1.800"/><path d="M17 14v6M14 17h6"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 5.500V11c0 4.500 2.800 8 7 10 4.200-2 7-5.500 7-10V5.500L12 3Z"/><path d="m9 11.800 2.200 2.200 4-4.300"/></symbol><symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.500 4.500l-3 15"/></symbol><symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6.500" cy="5.500" r="2.200"/><circle cx="6.500" cy="18.500" r="2.200"/><circle cx="17.500" cy="8" r="2.200"/><path d="M6.500 7.700v8.600M17.500 10.200c0 3.500-3.500 3.800-6.500 4.300-2.500.4-4.500 1-4.500 1.800"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.800"/><path d="M3.200 12h17.600M12 3.200c2.600 2.500 3.800 5.400 3.800 8.800S14.600 18.300 12 20.800C9.400 18.300 8.200 15.400 8.200 12S9.400 5.700 12 3.200Z"/></symbol><symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.800 18a2 2 0 0 0 1.700 3h11a2 2 0 0 0 1.700-3L14 9V3M7.500 14.500h9"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.500C10 5 7 4.500 3.500 4.500V18c3.500 0 6.500.500 8.500 2 2-1.500 5-2 8.500-2V4.500C17 4.500 14 5 12 6.500ZM12 6.500V20"/></symbol><symbol id="i-fossil" viewBox="0 0 24 24"><path d="M12.200 12.200c.2-1 1.700-.9 2 .2.400 1.700-1.200 3-2.900 2.800-2.300-.3-3.500-2.500-3-4.600.7-2.900 3.700-4.300 6.400-3.500 3.500 1 5.100 4.700 4 8-1.300 4-5.700 5.900-9.500 4.600C4.600 18 2.500 13 4 8.500"/><path d="M4 8.500 7 10M8.500 4.800l1.300 3M14.500 4l-.3 3M19.500 8l-2.300 1.500"/></symbol><symbol id="i-mount" viewBox="0 0 24 24"><path d="M2.500 20 9.500 8.500l4 6.500 2.200-3L21.500 20Z"/><path d="M13.500 7.500a2.300 2.300 0 0 1 .3-4.500 3 3 0 0 1 5.600.9 1.900 1.900 0 0 1-.2 3.600Z"/></symbol><symbol id="i-wave" viewBox="0 0 24 24"><path d="M2.500 10c1.600 0 1.600-1.500 3.200-1.500S7.300 10 8.900 10s1.600-1.500 3.200-1.500 1.600 1.500 3.200 1.500 1.600-1.500 3.200-1.500 1.500 1.500 3 1.500M2.500 15c1.600 0 1.600-1.500 3.200-1.500s1.600 1.500 3.200 1.500 1.600-1.500 3.200-1.500 1.600 1.500 3.200 1.500 1.600-1.500 3.200-1.500 1.500 1.500 3 1.500M2.500 20h19"/><circle cx="17" cy="4.500" r="1.800"/></symbol><symbol id="i-thermo" viewBox="0 0 24 24"><path d="M7 13.500V5.500a2.500 2.500 0 0 1 5 0v8a4.200 4.200 0 1 1-5 0Z"/><path d="M9.500 9v8M15.500 6h5M15.500 10h3.500M17 14h3.500"/></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="M3.500 6c3-2 5.500 1.500 8.500 0s5.500-1.500 8.500 0v14h-17ZM3.500 11c3-2 5.500 1.500 8.500 0s5.500-1.500 8.500 0M3.500 15.800c3-2 5.500 1.500 8.500 0s5.500-1.500 8.500 0"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="12" r="4.300"/><path d="M12.300 12h9v3.500M17.500 12v2.800M8 12h.01"/></symbol></svg>
 <header><div class="wrap">
 <div>
   <p class="k">2026학년도 AI 서·논술형 평가 실천학교(율정중) 연수</p>
   <h1><a href="#top" id="home" title="처음으로">바이브코딩을 활용한 수업 설계 연수 자료</a></h1>
+  <p class="go"><span>참고 사이트</span><a href="https://earthssaem-lab.vercel.app/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-flask"/></svg>연경쌤의 지구과학 실험실</a><a href="https://earthssaem-vibecoding-guide.vercel.app/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg>바이브코딩 제작 가이드</a></p>
 </div>
-  <p class="go"><span>참고 사이트</span><a href="https://earthssaem-lab.vercel.app/" target="_blank" rel="noopener">연경쌤의 지구과학 실험실</a><a href="https://earthssaem-vibecoding-guide.vercel.app/" target="_blank" rel="noopener">바이브코딩 제작 가이드</a></p>
+<svg class="art" viewBox="0 0 340 176" aria-hidden="true" fill="none" stroke="var(--edge)" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round">
+<defs><clipPath id="sc"><rect x="132" y="50" width="104" height="100" rx="7"/></clipPath></defs>
+<rect x="116" y="12" width="212" height="152" rx="13" fill="var(--card)"/>
+<path d="M116 38h212"/><g stroke="none"><circle cx="132" cy="25" r="4" fill="#F0A58A"/><circle cx="145" cy="25" r="4" fill="#F6D77A"/><circle cx="158" cy="25" r="4" fill="#8CC5B7"/><rect x="176" y="20" width="136" height="10" rx="5" fill="var(--soft)"/></g>
+<g clip-path="url(#sc)" stroke="none"><rect x="132" y="50" width="104" height="100" fill="var(--sky)"/><circle cx="215" cy="66" r="8" fill="#F6D77A"/>
+<path d="M132 88c18-12 34-10 52-3s34 5 52-4v69H132Z" fill="#B9DACB"/><path d="M132 101c18-10 34-8 52-1s34 5 52-3v53H132Z" fill="#F8E3A6"/><path d="M132 117c18-10 34-8 52-1s34 5 52-3v37H132Z" fill="#F4C3AC"/><path d="M132 134c18-9 34-7 52-1s34 5 52-3v20H132Z" fill="#B9CCDD"/></g>
+<g stroke-width="1.800"><path d="M183 111.500c.4-1.800 3-1.600 3.500.4.700 3-2.100 5.300-5.100 5-4.100-.5-6.200-4.400-5.300-8.200 1.200-5.100 6.500-7.600 11.300-6.200 6.200 1.800 9 8.300 7.100 14.100-1.300 4-4.500 6.700-8.300 7.900" fill="none"/></g>
+<rect x="132" y="50" width="104" height="100" rx="7"/>
+<path d="M250 52v42h64" stroke-width="1.800"/><path d="M254 86c8-2 10-26 20-26s11 21 20 21 10-15 18-19" stroke="#E08A6B" stroke-width="2.600"/><circle cx="274" cy="60" r="3.600" fill="var(--card)" stroke="#E08A6B"/>
+<g stroke="none"><rect x="250" y="106" width="64" height="7" rx="3.500" fill="var(--line)"/><rect x="250" y="119" width="42" height="7" rx="3.500" fill="var(--line)"/><rect x="250" y="134" width="46" height="16" rx="8" fill="var(--teal)"/></g>
+<path d="m288 143 6.500 19 4-7.500 8-3.500Z" fill="var(--card)" stroke-width="2"/>
+<path d="M24 40h78a11 11 0 0 1 11 11v22a11 11 0 0 1-11 11H46L32 96V84h-8a11 11 0 0 1-11-11V51a11 11 0 0 1 11-11Z" fill="var(--lemon)"/>
+<path d="M30 56h64M30 68h42" stroke-width="2.600"/>
+<path d="M52 110h54a10 10 0 0 1 10 10v12a10 10 0 0 1-10 10h-2v10l-12-10H52a10 10 0 0 1-10-10v-12a10 10 0 0 1 10-10Z" fill="var(--peach)"/>
+<g stroke="none" fill="var(--edge)"><circle cx="67" cy="126" r="3"/><circle cx="79" cy="126" r="3"/><circle cx="91" cy="126" r="3"/></g>
+<path d="M92 10c1 7 3 9 10 10-7 1-9 3-10 10-1-7-3-9-10-10 7-1 9-3 10-10Z" fill="#F6D77A" stroke="none"/></svg>
 </div></header>
 
 <div class="wrap cols">
 <nav aria-label="목차" id="toc">
   <p>기본 과정</p>
-  <a href="#ready">사전 준비</a>
-  <a href="#s1">1. 수업 주제 선정</a>
-  <a href="#s2">2. 웹앱 기획</a>
-  <a href="#s3">3. 검토 및 배포</a>
+  <a href="#ready"><svg class="i" aria-hidden="true"><use href="#i-laptop"/></svg>사전 준비</a>
+  <a href="#s1"><svg class="i" aria-hidden="true"><use href="#i-bulb"/></svg>1. 수업 주제 선정</a>
+  <a href="#s2"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>2. 웹앱 기획</a>
+  <a href="#s3"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>3. 검토 및 배포</a>
   <p>심화 과정</p>
-  <a href="#s4">4. 규칙 파일 및 스킬</a>
-  <a href="#s5">5. 허브 구축</a>
-  <a href="#s6">6. 심의 및 에듀집</a>
+  <a href="#s4"><svg class="i" aria-hidden="true"><use href="#i-doc"/></svg>4. 규칙 파일 및 스킬</a>
+  <a href="#s5"><svg class="i" aria-hidden="true"><use href="#i-grid"/></svg>5. 허브 구축</a>
+  <a href="#s6"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg>6. 심의 및 에듀집</a>
 </nav>
 
 <main>
 <p class="group"><b>기본 과정: 웹앱 제작</b>웹앱 하나를 기획하여 배포하기까지의 과정입니다.</p>
 
 <section id="ready"><span id="start"></span>
-  <h2>사전 준비</h2>
+  <h2><span class="tile sky"><svg class="i" aria-hidden="true"><use href="#i-laptop"/></svg></span><span>사전 준비</span></h2>
   <ul class="apps">
-    <li><b>코드 작성 도구</b><span><a href="https://claude.com/product/claude-code" target="_blank" rel="noopener">Claude Code</a> 또는 <a href="https://openai.com/codex/" target="_blank" rel="noopener">Codex</a> 중 하나를 사용합니다. 연수는 Claude Code를 기준으로 진행했습니다.</span></li>
-    <li><b><a href="https://github.com/" target="_blank" rel="noopener">GitHub</a></b><span>코드와 변경 이력을 저장합니다. 코드 작성 도구와 연결합니다.</span></li>
-    <li><b><a href="https://vercel.com/" target="_blank" rel="noopener">Vercel</a></b><span>GitHub 저장소를 연결하면 웹 주소가 생깁니다. Netlify나 GitHub Pages로 대체할 수 있습니다.</span></li>
+    <li><div class="h"><span class="tile lemon"><svg class="i" aria-hidden="true"><use href="#i-code"/></svg></span><b>코드 작성 도구</b></div><p><a href="https://claude.com/product/claude-code" target="_blank" rel="noopener">Claude Code</a> 또는 <a href="https://openai.com/codex/" target="_blank" rel="noopener">Codex</a> 중 하나를 사용합니다. 연수는 Claude Code를 기준으로 진행했습니다.</p></li>
+    <li><div class="h"><span class="tile lilac"><svg class="i" aria-hidden="true"><use href="#i-branch"/></svg></span><b><a href="https://github.com/" target="_blank" rel="noopener">GitHub</a></b></div><p>코드와 변경 이력을 저장합니다. 코드 작성 도구와 연결합니다.</p></li>
+    <li><div class="h"><span class="tile leaf"><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg></span><b><a href="https://vercel.com/" target="_blank" rel="noopener">Vercel</a></b></div><p>GitHub 저장소를 연결하면 웹 주소가 생깁니다. Netlify나 GitHub Pages로 대체할 수 있습니다.</p></li>
   </ul>
 </section>
 
 <section id="s1"><span id="part1"></span>
-  <h2><i>1단계</i>수업 주제 선정</h2>
+  <h2><span class="tile lemon"><svg class="i" aria-hidden="true"><use href="#i-bulb"/></svg></span><span><i>1단계</i>수업 주제 선정</span></h2>
   <p>교과서 그림으로 설명하기 어려운 현상, 시간이 많이 걸리는 그래프 활동, 참여가 적은 복습 등 개선이 필요한 수업 장면을 하나 선정합니다. 연수에서 소개한 웹앱을 참고할 수 있습니다.</p>
   <ul class="apps" id="apps"></ul>
 </section>
 
 <section id="s2">
-  <h2><i>2단계</i>웹앱 기획</h2>
+  <h2><span class="tile peach"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg></span><span><i>2단계</i>웹앱 기획</span></h2>
   <p>코드를 작성하기 전에 AI의 질문에 답하며 대상 학년, 학습 목표, 기능, 화면을 정합니다. 프롬프트의 ○○ 부분은 수업에 맞게 바꾸어 입력합니다. 정하기 어려운 항목은 AI에게 추천을 요청할 수 있습니다.</p>
   <div data-p="1 2"></div>
   <div class="folds">
@@ -145,7 +181,7 @@ footer a{color:inherit;font-weight:400}
 </section>
 
 <section id="s3">
-  <h2><i>3단계</i>수정, 검토 및 배포</h2>
+  <h2><span class="tile leaf"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></span><span><i>3단계</i>수정, 검토 및 배포</span></h2>
   <p>한 번에 한두 가지씩 수정을 요청합니다. AI가 작성한 교과 내용과 용어에는 오류가 있을 수 있으므로 배포 전에 교사가 직접 확인합니다.</p>
   <div data-p="3 4 5"></div>
   <div class="folds">
@@ -162,7 +198,7 @@ footer a{color:inherit;font-weight:400}
 <p class="group"><b>심화 과정: 웹앱 관리와 활용</b>필요한 단계만 선택하여 진행할 수 있습니다.</p>
 
 <section id="s4"><span id="part2"></span>
-  <h2><i>4단계</i>규칙 파일 및 스킬 제작</h2>
+  <h2><span class="tile lilac"><svg class="i" aria-hidden="true"><use href="#i-doc"/></svg></span><span><i>4단계</i>규칙 파일 및 스킬 제작</span></h2>
   <p>여러 웹앱의 디자인과 사용 방법을 일관되게 유지하는 단계입니다. 지속적으로 적용할 기준은 규칙 파일에, 반복하는 작업은 스킬에 정리합니다.</p>
   <div data-p="6 7 8"></div>
   <div class="folds">
@@ -200,7 +236,7 @@ footer a{color:inherit;font-weight:400}
 </section>
 
 <section id="s5"><span id="part3"></span>
-  <h2><i>5단계</i>수업 자료 허브 구축</h2>
+  <h2><span class="tile sky"><svg class="i" aria-hidden="true"><use href="#i-grid"/></svg></span><span><i>5단계</i>수업 자료 허브 구축</span></h2>
   <p>제작한 웹앱을 한곳에 모으는 허브 사이트를 만드는 단계입니다. 학생에게 허브 주소 하나로 모든 웹앱을 안내할 수 있습니다.</p>
   <div data-p="9 10 11"></div>
   <div class="folds">
@@ -224,8 +260,9 @@ footer a{color:inherit;font-weight:400}
 </section>
 
 <section id="s6"><span id="part4"></span>
-  <h2><i>6단계</i>학운위 심의 및 에듀집 등록 준비</h2>
-  <p>교사가 직접 제작한 웹앱도 정규 수업에 사용하면서 학생 개인정보를 처리하면 학교운영위원회(학운위) 심의 대상입니다. 에듀집 등록은 의무가 아니므로, 소속 학교에서만 사용하는 경우 아래 프롬프트로 작성한 자료를 학운위에 바로 제출할 수 있습니다.</p>
+  <h2><span class="tile peach"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg></span><span><i>6단계</i>학운위 심의 및 에듀집 등록 준비</span></h2>
+  <p>초·중등교육법 제29조의2제2항에 따라 학습지원 소프트웨어를 교육 자료로 선정하려면 학교운영위원회(학운위) 심의를 거쳐야 합니다. 정규 수업에 사용하는 웹앱은 교사가 직접 제작했더라도 학생 개인정보를 처리하거나 성취기준과 관련된 학습 콘텐츠를 담고 있으면 심의 대상입니다.</p>
+  <p>에듀집에 필수기준 체크리스트와 증빙 자료를 등록하면 학교에서 이를 내려받아 심의 자료로 활용할 수 있습니다. 소속 학교에서만 사용하는 경우에는 등록하지 않고 학운위에 바로 제출할 수 있습니다.</p>
   <div data-p="12 13"></div>
   <div class="folds">
     <details><summary>심의 대상 판단 기준</summary><div class="in">
@@ -234,7 +271,7 @@ footer a{color:inherit;font-weight:400}
       <table><thead><tr><th>개인정보</th><th>학습 콘텐츠</th><th>결과</th></tr></thead><tbody>
       <tr><td>예</td><td>예</td><td><b>심의 필요</b> (필수기준 + 선택기준)</td></tr><tr><td>예</td><td>아니요</td><td><b>심의 필요</b> (필수기준)</td></tr><tr><td>아니요</td><td>예</td><td><b>심의 필요</b> (선택기준)</td></tr><tr><td>아니요</td><td>아니요</td><td>심의 불필요</td></tr></tbody></table>
       <p>에듀집 등록과 학교운영위원회 심의는 별개의 절차입니다. 에듀집에 올렸더라도 쓰는 학교마다 심의를 거쳐 학교장이 선정해야 합니다.</p>
-      <p class="m s">출처: 에듀집, 학습지원 소프트웨어 선정 관련 학교운영위원회 심의 대상 판단 순서도 (내용을 표로 재구성). 근거: 초·중등교육법 제29조의2, 교육부 「학교의 안전하고 효과적인 학습지원 소프트웨어 선정을 위한 기준 안내」, 에듀집 자주 묻는 질문(4차) Q28</p></div></details>
+      <p class="m s">출처: 에듀집, 학습지원 소프트웨어 선정 관련 학교운영위원회 심의 대상 판단 순서도 (내용을 표로 재구성). 근거: 초·중등교육법 제29조의2제2항, 교육부 「학교의 안전하고 효과적인 학습지원 소프트웨어 선정을 위한 기준 안내」, 에듀집 자주 묻는 질문(4차) Q28</p></div></details>
     <details><summary>자료 준비 및 등록 절차</summary><div class="in"><ol>
       <li><b>개인정보 처리 실태 조사</b> 저장, 전송 여부를 코드와 실행으로 확인합니다.</li><li><b>추가 정보 확인</b> 배포 주소, 운영자 정보, 시행일을 정합니다.</li><li><b>개인정보 처리방침 작성</b> 원본을 작성한 뒤 한글 글꼴을 넣은 제출용 PDF로 만듭니다.</li><li><b>체크리스트와 등록 본문 작성</b> 양식 순서대로 복사해 붙일 문구를 준비합니다.</li><li><b>제출</b> 학운위에 내거나, 에듀집에 제목과 본문을 붙여 넣고 파일을 첨부합니다.</li></ol>
       <h4>초안 검토 항목</h4><ul><li>확인한 사실과 확인하지 못한 사항이 나뉘어 있는지</li><li>처리방침 조항 번호와 체크리스트 증빙 내용이 일치하는지</li><li>기기에 저장되는 앱인데 “저장하지 않음”처럼 쓴 문장이 없는지</li></ul>
@@ -319,8 +356,9 @@ const TERMS = [
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
 
-document.getElementById("apps").innerHTML = APPS.map(([n, t, d, u]) =>
-  `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a><span>${esc(d)}</span></li>`).join("");
+const ART = [["fossil", "peach"], ["mount", "sky"], ["wave", "sky"], ["thermo", "peach"], ["layers", "lemon"], ["key", "lilac"]];
+document.getElementById("apps").innerHTML = APPS.map(([n, t, d, u], k) =>
+  `<li><div class="h"><span class="tile ${ART[k][1]}"><svg class="i" aria-hidden="true"><use href="#i-${ART[k][0]}"/></svg></span><b><small>${esc(t)}</small><a href="${u}" target="_blank" rel="noopener">${esc(n)}</a></b></div><p>${esc(d)}</p></li>`).join("");
 
 // 상자 하나: 제목, 복사 버튼, 내용. 긴 프롬프트는 네 줄만 보이고 눌러서 펼침
 document.querySelectorAll("[data-p]").forEach(box => {
