@@ -232,13 +232,6 @@ footer a{color:inherit;font-weight:400}
       <tr><td>핵심 내용</td><td>프로젝트에서 계속 지켜야 할 기준</td><td>필요할 때 반복해서 쓰는 작업 순서</td></tr>
       <tr><td>사용 시점</td><td>해당 프로젝트에서 작업할 때 (자동으로 읽힘)</td><td>특정 작업을 수행할 때</td></tr>
       <tr><td>예시</td><td>태블릿 화면 확인, 기존 기능 유지, 불필요한 개인정보 저장 금지</td><td>제작자 정보 넣기, 허브 등록하기, 에듀집 등록 자료 만들기</td></tr></tbody></table></div></div></details>
-    <details><summary>AI 도구별 유사 기능</summary><div class="in">
-      <div class="scroll"><table><thead><tr><th>도구</th><th>규칙 파일</th><th>반복 작업</th></tr></thead><tbody>
-      <tr><td>Claude Code</td><td><code>CLAUDE.md</code></td><td>스킬</td></tr><tr><td>Codex, Cursor</td><td><code>AGENTS.md</code></td><td>스킬</td></tr><tr><td>ChatGPT</td><td>프로젝트 지침</td><td>스킬</td></tr><tr><td>Gemini CLI</td><td><code>GEMINI.md</code></td><td>스킬</td></tr><tr><td>Gemini 앱</td><td>없음</td><td>스킬</td></tr></tbody></table></div>
-      <h4>Claude Code와 Codex 비교</h4>
-      <div class="scroll"><table class="stack"><thead><tr><th>구분</th><th>Claude Code</th><th>Codex</th></tr></thead><tbody>
-      <tr><td>스킬 정의 파일</td><td><code>SKILL.md</code></td><td><code>SKILL.md</code></td></tr><tr><td>스킬 저장 위치</td><td><code>.claude/skills/</code></td><td><code>.agents/skills/</code></td></tr><tr><td>스킬 호출 방법</td><td><code>/스킬명</code></td><td><code>$스킬명</code></td></tr><tr><td>스킬 제작</td><td>자연어 요청</td><td>자연어 요청 또는 <code>$skill-creator</code></td></tr></tbody></table></div>
-      <p class="m s">저장 위치는 프로젝트별 기준, 호출 방법은 터미널(CLI) 기준입니다. 두 도구 모두 자연어로 요청해도 관련 스킬을 활용합니다. 세부 작동 방식은 도구별 안내를 확인하시기 바랍니다.</p></div></details>
     <details><summary>실제 사용 중인 스킬</summary><div class="in">
       <div class="scroll"><table class="stack"><thead><tr><th>하는 일</th><th>요청 예시</th><th>스킬 이름</th></tr></thead><tbody>
       <tr><td>새 저장소에 CLAUDE.md 규칙 넣기</td><td>“CLAUDE.md 만들어 줘”</td><td><code>earthssaem-merge-rules</code></td></tr>
@@ -250,6 +243,13 @@ footer a{color:inherit;font-weight:400}
       <p>눈에 띄던 파란색 굵은 링크를 주변 글자색과 옅은 밑줄로 변경했습니다. 수업 중에 눌러도 진행하던 활동이 유지되도록 새 탭에서 열리게 하고, 구분 기호는 “|”로 통일했습니다. 이러한 이유를 스킬에 함께 적어 AI가 임의로 변경하지 않도록 했습니다.</p>
       <h4>적용 사례 2. 제목 홈 이동 스킬</h4>
       <p>새로고침하면 학생이 입력한 답이 사라지므로 화면만 처음으로 이동하도록 했습니다. 제목의 모양은 유지하고 Tab과 Enter로도 작동합니다. Enter가 “다음 단계” 단축키로 먼저 처리되던 문제와 해결 방법도 스킬에 기록했습니다.</p></div></details>
+    <details><summary>AI 도구별 유사 기능</summary><div class="in">
+      <div class="scroll"><table><thead><tr><th>도구</th><th>규칙 파일</th><th>반복 작업</th></tr></thead><tbody>
+      <tr><td>Claude Code</td><td><code>CLAUDE.md</code></td><td>스킬</td></tr><tr><td>Codex, Cursor</td><td><code>AGENTS.md</code></td><td>스킬</td></tr><tr><td>ChatGPT</td><td>프로젝트 지침</td><td>스킬</td></tr><tr><td>Gemini CLI</td><td><code>GEMINI.md</code></td><td>스킬</td></tr><tr><td>Gemini 앱</td><td>없음</td><td>스킬</td></tr></tbody></table></div>
+      <h4>Claude Code와 Codex 비교</h4>
+      <div class="scroll"><table class="stack"><thead><tr><th>구분</th><th>Claude Code</th><th>Codex</th></tr></thead><tbody>
+      <tr><td>스킬 정의 파일</td><td><code>SKILL.md</code></td><td><code>SKILL.md</code></td></tr><tr><td>스킬 저장 위치</td><td><code>.claude/skills/</code></td><td><code>.agents/skills/</code></td></tr><tr><td>스킬 호출 방법</td><td><code>/스킬명</code></td><td><code>$스킬명</code></td></tr><tr><td>스킬 제작</td><td>자연어 요청</td><td>자연어 요청 또는 <code>$skill-creator</code></td></tr></tbody></table></div>
+      <p class="m s">저장 위치는 프로젝트별 기준, 호출 방법은 터미널(CLI) 기준입니다. 두 도구 모두 자연어로 요청해도 관련 스킬을 활용합니다. 세부 작동 방식은 도구별 안내를 확인하시기 바랍니다.</p></div></details>
     <details><summary>수정 내용의 배포 절차</summary><div class="in"><ol>
       <li><b>작업 시작</b> main(실제 사이트에 반영되는 원본)을 복사해 작업 브랜치를 만듭니다.</li><li><b>수정, 커밋</b> 고친 내용을 작업 브랜치에 저장합니다.</li><li><b>푸시</b> 작업 브랜치를 GitHub에 올립니다.</li><li><b>머지</b> 작업 브랜치 내용을 main에 합칩니다.</li><li><b>배포</b> Vercel이 main을 사이트에 반영합니다. 머지 전까지는 사이트가 그대로입니다.</li></ol></div></details>
   </div>
