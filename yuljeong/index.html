@@ -257,7 +257,7 @@ footer a{color:inherit;font-weight:400}
       <tr><td>스킬 정의 파일</td><td><code>SKILL.md</code></td><td><code>SKILL.md</code></td></tr><tr><td>스킬 저장 위치</td><td><code>.claude/skills/</code></td><td><code>.agents/skills/</code></td></tr><tr><td>스킬 호출 방법</td><td><code>/스킬명</code></td><td><code>$스킬명</code></td></tr><tr><td>스킬 제작</td><td>자연어 요청</td><td>자연어 요청 또는 <code>$skill-creator</code></td></tr></tbody></table></div>
       <p class="m s">저장 위치는 프로젝트별 기준, 호출 방법은 터미널(CLI) 기준입니다. 두 도구 모두 자연어로 요청해도 관련 스킬을 활용합니다. 세부 작동 방식은 도구별 안내를 확인하시기 바랍니다.</p></div></details>
     <details><summary>수정 내용의 배포 절차</summary><div class="in"><ol>
-      <li><b>작업 시작</b> main(실제 사이트에 반영되는 원본)을 복사해 작업 브랜치를 만듭니다.</li><li><b>수정, 커밋</b> 고친 내용을 작업 브랜치에 저장합니다.</li><li><b>푸시</b> 작업 브랜치를 GitHub에 올립니다.</li><li><b>머지</b> 작업 브랜치 내용을 main에 합칩니다. Claude Code에 “main에 합쳐 줘”라고 요청합니다.</li><li><b>배포</b> Vercel이 main을 사이트에 반영합니다. 머지 전까지는 사이트가 그대로입니다.</li></ol></div></details>
+      <li><b>작업 시작</b> main(실제 사이트에 반영되는 원본)을 복사해 작업 브랜치를 만듭니다.</li><li><b>수정, 커밋</b> 고친 내용을 작업 브랜치에 저장합니다.</li><li><b>푸시</b> 작업 브랜치를 GitHub에 올립니다.</li><li><b>머지</b> 작업 브랜치 내용을 main에 합칩니다. Claude Code에 “main에 합쳐 줘”라고 요청합니다. 처음부터 main 브랜치에서 작업하도록 요청하면 이 과정이 필요 없습니다. CLAUDE.md에 적어 두면 매번 요청하지 않아도 됩니다.</li><li><b>배포</b> Vercel이 main을 사이트에 반영합니다. 머지 전까지는 사이트가 그대로입니다.</li></ol></div></details>
   </div>
 </section>
 
